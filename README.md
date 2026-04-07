@@ -3,7 +3,6 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![TensorFlow 2.19](https://img.shields.io/badge/tensorflow-2.19-orange.svg)](https://www.tensorflow.org/)
 [![Flask](https://img.shields.io/badge/flask-3.x-lightgrey.svg)](https://flask.palletsprojects.com/)
-[![Status: Functional](https://img.shields.io/badge/status-active-green.svg)]()
 
 **DADiRCE** is an Edge-AI Intrusion Detection System engineered specifically for resource-constrained Virtual Private Servers (VPS). It provides real-time DDoS attack detection using a novel **3-Tier Adaptive Defense Architecture** that minimises CPU and RAM overhead while maintaining 99.83% detection accuracy.
 
