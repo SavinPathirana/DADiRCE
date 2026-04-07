@@ -1,0 +1,54 @@
+{
+  "accuracy": 0.9991111111111111,
+  "inference_time_ms": 0.06749614079793294,
+  "confusion_matrix": [
+    [
+      2997,
+      0,
+      3
+    ],
+    [
+      2,
+      2998,
+      0
+    ],
+    [
+      3,
+      0,
+      2997
+    ]
+  ],
+  "classification_report": {
+    "APPLICATION": {
+      "precision": 0.9983344437041972,
+      "recall": 0.999,
+      "f1-score": 0.9986671109630123,
+      "support": 3000.0
+    },
+    "TCP_SYN": {
+      "precision": 1.0,
+      "recall": 0.9993333333333333,
+      "f1-score": 0.9996665555185061,
+      "support": 3000.0
+    },
+    "UDP": {
+      "precision": 0.999,
+      "recall": 0.999,
+      "f1-score": 0.999,
+      "support": 3000.0
+    },
+    "accuracy": 0.9991111111111111,
+    "macro avg": {
+      "precision": 0.9991114812347325,
+      "recall": 0.9991111111111111,
+      "f1-score": 0.9991112221605062,
+      "support": 9000.0
+    },
+    "weighted avg": {
+      "precision": 0.9991114812347324,
+      "recall": 0.9991111111111111,
+      "f1-score": 0.9991112221605062,
+      "support": 9000.0
+    }
+  }
+}

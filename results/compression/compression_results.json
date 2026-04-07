@@ -1,0 +1,65 @@
+[
+  {
+    "architecture": "ultra_light",
+    "original": {
+      "model_type": "Original",
+      "accuracy": 0.9981111111111111,
+      "inference_time_ms": 0.07535057597690158,
+      "size_mb": 0.06725406646728516
+    },
+    "quantized_dynamic": {
+      "model_type": "Quantized (Dynamic)",
+      "accuracy": 0.9981111111111111,
+      "inference_time_ms": 0.01246235105726454,
+      "size_mb": 0.015716552734375
+    },
+    "quantized_int8": {
+      "model_type": "Quantized (Full Int8)",
+      "accuracy": 0.9984444444444445,
+      "inference_time_ms": 0.01123430993821886,
+      "size_mb": 0.01798248291015625
+    }
+  },
+  {
+    "architecture": "standard",
+    "original": {
+      "model_type": "Original",
+      "accuracy": 0.9988888888888889,
+      "inference_time_ms": 0.09325512250264485,
+      "size_mb": 0.2725076675415039
+    },
+    "quantized_dynamic": {
+      "model_type": "Quantized (Dynamic)",
+      "accuracy": 0.9988888888888889,
+      "inference_time_ms": 0.020551760991414387,
+      "size_mb": 0.06931304931640625
+    },
+    "quantized_int8": {
+      "model_type": "Quantized (Full Int8)",
+      "accuracy": 0.999,
+      "inference_time_ms": 0.01936756239997016,
+      "size_mb": 0.07369232177734375
+    }
+  },
+  {
+    "architecture": "enhanced",
+    "original": {
+      "model_type": "Original",
+      "accuracy": 0.9988888888888889,
+      "inference_time_ms": 0.11317666371663412,
+      "size_mb": 0.5586233139038086
+    },
+    "quantized_dynamic": {
+      "model_type": "Quantized (Dynamic)",
+      "accuracy": 0.9988888888888889,
+      "inference_time_ms": 0.03146757019890679,
+      "size_mb": 0.14641571044921875
+    },
+    "quantized_int8": {
+      "model_type": "Quantized (Full Int8)",
+      "accuracy": 0.9988888888888889,
+      "inference_time_ms": 0.03225474887424045,
+      "size_mb": 0.1539154052734375
+    }
+  }
+]

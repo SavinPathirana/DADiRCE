@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+
+{% block title %}User Management - DADiRCE{% endblock %}
+
+{% block extra_css %}
+<style>
+    .users-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 24px;
+    }
+
+    .user-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+    }
+
+    .user-table th,
+    .user-table td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .user-table th {
+        background: rgba(0, 243, 255, 0.05);
+        color: var(--accent-color);
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .user-table tr:hover {
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    .badge {
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .badge-admin {
+        background: rgba(255, 0, 85, 0.2);
+        color: var(--danger-color);
+        border: 1px solid var(--danger-color);
+    }
+
+    .badge-analyst {
+        background: rgba(0, 243, 255, 0.2);
+        color: var(--accent-color);
+        border: 1px solid var(--accent-color);
+    }
+
+    .badge-user {
+        background: rgba(0, 255, 157, 0.2);
+        color: var(--success-color);
+        border: 1px solid var(--success-color);
+    }
+
+    /* Modal Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+    }
+
+    .modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        background: var(--bg-card);
+        border: 1px solid var(--accent-color);
+        padding: 32px;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: var(--shadow-hover);
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 16px;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .modal-close:hover {
+        color: var(--danger-color);
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text-secondary);
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 10px;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: var(--accent-color);
+        outline: none;
+        box-shadow: 0 0 0 1px var(--accent-color);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2>User Management</h2>
+            <button class="btn btn-primary" onclick="openCreateModal()">
+                Create New User
+            </button>
+        </div>
+        <div class="card-body">
+            <div class="users-grid">
+                <table class="user-table" id="users-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Email</th>
+                            <th>Phone (SMS)</th>
+                            <th>Webhook URL</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-body">
+                        <!-- Table rows are rendered by JavaScript from the /api/users endpoint -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create User Modal -->
+<div class="modal" id="create-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create New User</h2>
+            <button class="modal-close" onclick="closeModal('create-modal')">&times;</button>
+        </div>
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="new-username" placeholder="Username">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="new-password" placeholder="Password">
+        </div>
+        <div class="form-group">
+            <label>Role</label>
+            <select id="new-role">
+                <option value="analyst">Analyst</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+        <div style="display: flex; gap: 16px; margin-top: 24px;">
+            <button class="btn btn-primary" onclick="submitCreateUser()" style="flex: 1;">Create User</button>
+            <button class="btn btn-secondary" onclick="closeModal('create-modal')" style="flex: 1;">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Configure Alerts Modal -->
+<div class="modal" id="alerts-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Configure Alerts for <span id="alerts-username-display" style="color: var(--accent-color)"></span></h2>
+            <button class="modal-close" onclick="closeModal('alerts-modal')">&times;</button>
+        </div>
+        <input type="hidden" id="alerts-username">
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="alerts-email">
+        </div>
+        <div class="form-group">
+            <label>Phone Number (SMS)</label>
+            <input type="text" id="alerts-phone">
+        </div>
+        <div class="form-group">
+            <label>Webhook URL</label>
+            <input type="url" id="alerts-webhook">
+        </div>
+        <div style="display: flex; gap: 16px; margin-top: 24px;">
+            <button class="btn btn-primary" onclick="submitUserAlerts()" style="flex: 1;">Save Configuration</button>
+            <button class="btn btn-secondary" onclick="closeModal('alerts-modal')" style="flex: 1;">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Keep a local cache of users so we can populate the alerts modal without making another API call
+    let currentUsers = {};
+
+    document.addEventListener('DOMContentLoaded', loadUsers);
+
+    async function loadUsers() {
+        try {
+            const res = await fetch('/api/users');
+            if (!res.ok) throw new Error('Failed to load users');
+
+            const users = await res.json();
+            currentUsers = users;
+            renderUsers(users);
+        } catch (error) {
+            console.error('Error loading users:', error);
+            alert('Error loading users. Check console.');
+        }
+    }
+
+    function renderUsers(users) {
+        const tbody = document.getElementById('users-body');
+        tbody.innerHTML = '';
+
+        for (const [username, data] of Object.entries(users)) {
+            const roleClass = data.role === 'admin' ? 'badge-admin' :
+                data.role === 'analyst' ? 'badge-analyst' : 'badge-user';
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${username}</strong></td>
+                <td><span class="badge ${roleClass}">${data.role.toUpperCase()}</span></td>
+                <td style="color: var(--text-secondary)">${data.email || '—'}</td>
+                <td style="color: var(--text-secondary)">${data.phone || '—'}</td>
+                <td style="color: var(--text-secondary)">
+                    ${data.webhook_url ? '<span style="color: var(--success-color)">Configured</span>' : '—'}
+                </td>
+                <td style="display: flex; gap: 8px;">
+                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;" 
+                            onclick="openAlertsModal('${username}')">
+                        Config Alerts
+                    </button>
+                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; border-color: var(--danger-color); color: var(--danger-color);" 
+                            onclick="deleteUser('${username}', '${data.role}')">
+                        Delete
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        }
+    }
+
+    function openCreateModal() {
+        document.getElementById('new-username').value = '';
+        document.getElementById('new-password').value = '';
+        document.getElementById('new-role').value = 'analyst';
+        document.getElementById('create-modal').classList.add('active');
+    }
+
+    function openAlertsModal(username) {
+        const user = currentUsers[username];
+        if (!user) return;
+
+        document.getElementById('alerts-username').value = username;
+        document.getElementById('alerts-username-display').textContent = username;
+        document.getElementById('alerts-email').value = user.email || '';
+        document.getElementById('alerts-phone').value = user.phone || '';
+        document.getElementById('alerts-webhook').value = user.webhook_url || '';
+
+        document.getElementById('alerts-modal').classList.add('active');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('active');
+    }
+
+    async function submitCreateUser() {
+        const username = document.getElementById('new-username').value.trim();
+        const password = document.getElementById('new-password').value;
+        const role = document.getElementById('new-role').value;
+
+        if (!username || !password) {
+            alert('Username and password are required');
+            return;
+        }
+
+        try {
+            const res = await fetch('/api/users/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, role })
+            });
+
+            if (res.ok) {
+                closeModal('create-modal');
+                loadUsers();
+            } else {
+                const data = await res.json();
+                alert(data.error || 'Failed to create user');
+            }
+        } catch (error) {
+            alert('Error creating user');
+        }
+    }
+
+    async function submitUserAlerts() {
+        const username = document.getElementById('alerts-username').value;
+        const email = document.getElementById('alerts-email').value.trim();
+        const phone = document.getElementById('alerts-phone').value.trim();
+        const webhook_url = document.getElementById('alerts-webhook').value.trim();
+
+        try {
+            const res = await fetch('/api/users/' + username + '/alerts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, phone, webhook_url })
+            });
+
+            if (res.ok) {
+                closeModal('alerts-modal');
+                loadUsers();
+            } else {
+                const data = await res.json();
+                alert(data.error || 'Failed to update alerts');
+            }
+        } catch (error) {
+            alert('Error updating alerts');
+        }
+    }
+
+    async function deleteUser(username, role) {
+        // Extra confirmation for admin accounts — deleting an admin could lock everyone out of the system
+        if (role === 'admin' && !confirm('WARNING: You are about to delete an administrator account! Are you sure?')) {
+            return;
+        }
+
+        if (!confirm(`Are you sure you want to delete user '${username}'?`)) {
+            return;
+        }
+
+        try {
+            const res = await fetch('/api/users/' + username, {
+                method: 'DELETE'
+            });
+
+            if (res.ok) {
+                loadUsers();
+            } else {
+                const data = await res.json();
+                alert(data.error || 'Failed to delete user');
+            }
+        } catch (error) {
+            alert('Error deleting user');
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,16 @@
+{
+  "rf_n_estimators": 100,
+  "rf_max_depth": 20,
+  "guard_max_depth": 5,
+  "latency_guard_ms": 0.08,
+  "latency_pure_cnn_ms": 1.1,
+  "latency_hybrid_ms": 1.07,
+  "latency_full_dadirce_ms": 1.67,
+  "latency_autoencoder_ms": 0.58,
+  "accuracy_pure_cnn": 99.8,
+  "accuracy_hybrid": 99.83,
+  "ae_mean_mse": 0.06360000371932983,
+  "ae_std_mse": 0.1720000058412552,
+  "ae_threshold": 0.4314,
+  "ae_anomaly_rate_pct": 3.78
+}

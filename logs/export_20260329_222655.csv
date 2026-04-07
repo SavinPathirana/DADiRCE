@@ -1,0 +1,3 @@
+log_id,timestamp,date,time,attack_type,severity,confidence,model_used,source_ip,destination_ip,source_port,destination_port,protocol,packet_count,byte_count,duration,packets_per_second,mitigation_applied,false_positive,analyst_notes
+LOG-20260302112858972882,2026-03-02T11:28:58.972882,2026-03-02,11:28:58.972882,UDP,medium,1.0,Unknown,53.191.203.249,unknown,0,80,unknown,0,0,0.0,0.0,False,False,
+LOG-20260325064534969670,2026-03-25T06:45:34.969670,2026-03-25,06:45:34.969670,UDP,medium,1.0,Unknown,98.203.242.94,unknown,0,53,unknown,0,0,0.0,0.0,False,False,

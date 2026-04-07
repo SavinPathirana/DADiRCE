@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DADiRCE{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='logo.png') }}" type="image/png">
+
+    <style>
+        /* Cyberpunk / Futuristic Theme Variables */
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #0a0a0a;
+            --bg-card: #111111;
+            --bg-hover: #1a1a1a;
+
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+
+            --border-color: #333333;
+            --border-highlight: #00f3ff;
+
+            --accent-color: #00f3ff;
+            /* Cyan Neon */
+            --accent-hover: #00c4ce;
+            --accent-dim: rgba(0, 243, 255, 0.1);
+
+            --success-color: #00ff9d;
+            /* Neon Green */
+            --warning-color: #ffbd00;
+            /* Neon Yellow/Orange */
+            --danger-color: #ff0055;
+            /* Neon Red/Pink */
+
+            --shadow: 0 0 0 1px #333;
+            --shadow-hover: 0 0 15px rgba(0, 243, 255, 0.3), 0 0 0 1px var(--accent-color);
+            --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.5);
+
+            --font-main: 'Segoe UI', 'Roboto', 'Helvetica', sans-serif;
+            --font-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+        }
+
+        /* --- GLOBAL ATTACK OVERRIDE --- */
+        body.under-attack {
+            --accent-color: var(--danger-color);
+            --accent-hover: #ff3377;
+            --accent-dim: rgba(255, 0, 85, 0.1);
+            --border-highlight: var(--danger-color);
+            background-image:
+                linear-gradient(rgba(255, 0, 85, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 85, 0.05) 1px, transparent 1px);
+        }
+
+        /* --- ZERO-DAY ANOMALY OVERRIDE (Neon Purple) --- */
+        body.anomaly-detected {
+            --accent-color: #bf00ff;
+            --accent-hover: #d94dff;
+            --accent-dim: rgba(191, 0, 255, 0.1);
+            --border-highlight: #bf00ff;
+            background-image:
+                linear-gradient(rgba(191, 0, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(191, 0, 255, 0.06) 1px, transparent 1px);
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Sharp Edges Globally */
+        * {
+            border-radius: 0 !important;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid transparent;
+            border-image: linear-gradient(90deg, transparent, var(--accent-color), transparent) 1;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 243, 255, 0.1);
+        }
+
+        .navbar-brand {
+            font-family: var(--font-mono);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .navbar-menu a,
+        .navbar-menu button {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            padding: 8px 16px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            background: none;
+            cursor: pointer;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .navbar-menu a:hover,
+        .navbar-menu button:hover {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+            background: var(--accent-dim);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .navbar-menu a.active {
+            color: var(--bg-primary);
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+
+        .navbar-menu .user-info {
+            color: var(--text-muted);
+            padding: 8px 16px;
+            font-size: 12px;
+            font-family: var(--font-mono);
+            border-left: 1px solid var(--border-color);
+            margin-left: 12px;
+        }
+
+        .navbar-menu .logout-btn {
+            color: var(--danger-color);
+        }
+
+        .navbar-menu .logout-btn:hover {
+            color: var(--danger-color);
+            border-color: var(--danger-color);
+            background: rgba(255, 0, 85, 0.1);
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1600px;
+            margin: 32px auto;
+            padding: 0 24px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-color);
+            /* Fallback */
+            border-image: linear-gradient(135deg, var(--accent-color), transparent 60%) 1;
+            box-shadow:
+                0 0 10px rgba(0, 243, 255, 0.05),
+                inset 0 0 20px rgba(0, 243, 255, 0.02);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Cyberpunk corner accent for cards - Enhanced */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 10px 10px 0 0;
+            border-color: var(--accent-color) transparent transparent transparent;
+            z-index: 1;
+            filter: drop-shadow(0 0 5px var(--accent-color));
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #000;
+            border-color: var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+
+        .btn-danger {
+            background: rgba(255, 0, 85, 0.1);
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-color);
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border: 1px solid var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar-menu {
+                flex-wrap: wrap;
+            }
+
+            .navbar-brand {
+                font-size: 20px;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('dashboard') }}" class="navbar-brand">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="DADiRCE Logo"
+                style="height: 44px; width: auto; vertical-align: middle; margin-right: 8px;">
+            DADiRCE
+        </a>
+
+        <div class="navbar-menu">
+            <a href="{{ url_for('dashboard') }}"
+                class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{{ url_for('alerts_page') }}"
+                class="{% if request.endpoint == 'alerts_page' %}active{% endif %}">Alerts</a>
+            <a href="{{ url_for('forensics_page') }}"
+                class="{% if request.endpoint == 'forensics_page' %}active{% endif %}">Forensics</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('users_page') }}"
+                class="{% if request.endpoint == 'users_page' %}active{% endif %}">Users</a>
+            <a href="{{ url_for('testing_page') }}"
+                class="{% if request.endpoint == 'testing_page' %}active{% endif %}">Testing</a>
+            {% endif %}
+            <a href="{{ url_for('live_monitor_page') }}"
+                class="{% if request.endpoint == 'live_monitor_page' %}active{% endif %}">Live Monitor</a>
+
+
+
+            <span class="user-info">{{ session.get('username', 'Guest') }} ({{ session.get('role', 'User') }})</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    {% if session.get('role') == 'analyst' %}
+    <!-- DADiRCE isolated Chatbot -->
+    <div id="chatbot-container"
+        style="position: fixed; bottom: 30px; right: 30px; z-index: 1000; font-family: var(--font-mono); display: flex; flex-direction: column; align-items: flex-end;">
+
+        <div id="chatbot-window"
+            style="display: none; width: 350px; height: 450px; background: var(--bg-card); border: 1px solid var(--accent-color); margin-bottom: 20px; display: flex; flex-direction: column; box-shadow: 0 0 30px rgba(0,243,255,0.15);">
+            <div
+                style="background: var(--bg-secondary); padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--accent-color); font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+                <span>🤖 DADiRCE-Bot</span>
+                <span id="chatbot-close" style="cursor: pointer; color: var(--danger-color); font-size: 16px;">X</span>
+            </div>
+            <div id="chatbot-messages"
+                style="flex: 1; padding: 15px; overflow-y: auto; font-size: 13px; display: flex; flex-direction: column; gap: 10px;">
+                <div
+                    style="background: rgba(0,243,255,0.1); padding: 10px; border-left: 2px solid var(--accent-color);">
+                    Greetings, Analyst! I am your AI-powered SOC Assistant. How can I assist you with the architecture
+                    or mitigate an active threat?</div>
+            </div>
+            <div style="padding: 12px; border-top: 1px solid var(--border-color); display: flex; gap: 8px;">
+                <input type="text" id="chatbot-input" placeholder="Type a message..."
+                    style="flex: 1; padding: 10px; background: var(--bg-primary); color: white; border: 1px solid var(--border-color); font-family: var(--font-main); font-size: 13px; outline: none;">
+                <button id="chatbot-send"
+                    style="background: var(--accent-color); color: #000; border: none; padding: 10px 15px; cursor: pointer; font-family: var(--font-mono); font-weight: bold; transition: all 0.2s;">Send</button>
+            </div>
+        </div>
+
+        <!-- Circular Hover Button -->
+        <button id="chatbot-toggle"
+            style="width: 60px; height: 60px; background: var(--accent-color); border: 2px solid var(--accent-color); border-radius: 50% !important; cursor: pointer; box-shadow: 0 0 20px rgba(0, 243, 255, 0.4); display: flex; align-items: center; justify-content: center; font-size: 30px; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: #000; padding: 0; outline: none;">
+            🤖
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggle = document.getElementById('chatbot-toggle');
+            const win = document.getElementById('chatbot-window');
+            const close = document.getElementById('chatbot-close');
+            const sendBtn = document.getElementById('chatbot-send');
+            const input = document.getElementById('chatbot-input');
+            const messages = document.getElementById('chatbot-messages');
+
+            // Force minimize on page load to guarantee it is hidden
+            win.style.display = 'none';
+
+            // Dynamic scale hover logic
+            toggle.addEventListener('mouseenter', () => {
+                toggle.style.transform = 'scale(1.5)';
+                toggle.style.background = 'transparent';
+                toggle.style.boxShadow = '0 0 30px rgba(0, 243, 255, 0.8)';
+                toggle.style.textShadow = '0 0 10px rgba(0, 243, 255, 0.5)';
+            });
+            toggle.addEventListener('mouseleave', () => {
+                toggle.style.transform = 'scale(1)';
+                toggle.style.background = 'var(--accent-color)';
+                toggle.style.boxShadow = '0 0 20px rgba(0, 243, 255, 0.4)';
+                toggle.style.textShadow = 'none';
+            });
+
+            toggle.onclick = () => { win.style.display = win.style.display === 'none' ? 'flex' : 'none'; };
+            close.onclick = () => { win.style.display = 'none'; };
+
+            const addMessage = (text, sender) => {
+                const div = document.createElement('div');
+                div.style.padding = '8px';
+                div.style.maxWidth = '85%';
+                div.style.lineHeight = '1.4';
+                if (sender === 'user') {
+                    div.style.background = 'var(--bg-secondary)';
+                    div.style.borderRight = '2px solid var(--success-color)';
+                    div.style.alignSelf = 'flex-end';
+                } else {
+                    div.style.background = 'rgba(0,243,255,0.1)';
+                    div.style.borderLeft = '2px solid var(--accent-color)';
+                    div.style.alignSelf = 'flex-start';
+                }
+                div.innerText = text;
+                messages.appendChild(div);
+                messages.scrollTop = messages.scrollHeight;
+            };
+
+            const sendMessage = async () => {
+                const text = input.value.trim();
+                if (!text) return;
+
+                addMessage(text, 'user');
+                input.value = '';
+
+                try {
+                    const res = await fetch('/api/chatbot', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ question: text })
+                    });
+                    const data = await res.json();
+                    addMessage(data.answer || data.error, 'bot');
+                } catch (e) {
+                    addMessage('Error connecting to DADiRCE-Bot frontend route', 'bot');
+                }
+            };
+
+            sendBtn.onclick = sendMessage;
+            input.onkeypress = (e) => { if (e.key === 'Enter') sendMessage(); };
+        });
+    </script>
+    {% endif %}
+
+    <script>
+        // Enforce dark mode
+        document.documentElement.setAttribute('data-theme', 'dark');
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

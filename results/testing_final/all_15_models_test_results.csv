@@ -1,0 +1,16 @@
+Model,Category,Accuracy (%),Precision (%),Recall (%),F1-Score (%),Inference (ms)
+Decision Tree,Traditional ML,99.97,99.97,99.97,99.97,0.0000
+Hybrid Cascade,Hybrid,99.97,99.97,99.97,99.97,0.1512
+Gradient Boosting,Traditional ML,99.96,99.96,99.96,99.96,0.0063
+Hybrid Voting,Hybrid,99.96,99.96,99.96,99.96,0.1110
+Random Forest,Traditional ML,99.94,99.94,99.94,99.94,0.3173
+Hybrid CNN-RF,Hybrid,99.91,99.91,99.91,99.91,0.0675
+CNN Standard (Compressed),Compressed DL,99.90,99.90,99.90,99.90,0.0194
+CNN Standard,Deep Learning,99.89,99.89,99.89,99.89,1.1728
+CNN Enhanced,Deep Learning,99.89,99.89,99.89,99.89,0.7849
+CNN Enhanced (Compressed),Compressed DL,99.89,99.89,99.89,99.89,0.0323
+CNN Ultra Light (Compressed),Compressed DL,99.84,99.84,99.84,99.84,0.0112
+CNN Ultra Light,Deep Learning,99.81,99.81,99.81,99.81,0.7617
+K-Nearest Neighbors,Traditional ML,99.78,99.78,99.78,99.78,0.0867
+SVM,Traditional ML,99.53,99.53,99.53,99.53,0.1231
+Naive Bayes,Traditional ML,90.82,92.45,90.82,90.68,0.0000

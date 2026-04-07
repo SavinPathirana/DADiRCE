@@ -1,0 +1,115 @@
+{
+  "total_tests": 109,
+  "passed": 109,
+  "failed": 0,
+  "predictions": {
+    "total": 100,
+    "correct": 100,
+    "incorrect": 0,
+    "by_type": {
+      "APPLICATION": {
+        "correct": 34,
+        "total": 34
+      },
+      "TCP_SYN": {
+        "correct": 37,
+        "total": 37
+      },
+      "UDP": {
+        "correct": 29,
+        "total": 29
+      }
+    },
+    "confusion": {
+      "APPLICATION": {
+        "APPLICATION": 34,
+        "TCP_SYN": 0,
+        "UDP": 0
+      },
+      "TCP_SYN": {
+        "TCP_SYN": 37,
+        "UDP": 0,
+        "APPLICATION": 0
+      },
+      "UDP": {
+        "UDP": 29,
+        "TCP_SYN": 0,
+        "APPLICATION": 0
+      }
+    }
+  },
+  "endpoint_tests": [
+    {
+      "name": "System Status",
+      "endpoint": "/api/status",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 0.03927
+    },
+    {
+      "name": "Model Info",
+      "endpoint": "/api/model/info",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 0.03957
+    },
+    {
+      "name": "Alert Stats",
+      "endpoint": "/api/alerts/stats",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 0.034405
+    },
+    {
+      "name": "Recent Alerts",
+      "endpoint": "/api/alerts/recent?limit=10",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 0.036278
+    },
+    {
+      "name": "Forensics Stats",
+      "endpoint": "/api/forensics/stats",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 0.741117
+    },
+    {
+      "name": "Burst - TCP_SYN",
+      "endpoint": "/api/detection/burst",
+      "method": "POST",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 0.085896
+    },
+    {
+      "name": "Burst - UDP",
+      "endpoint": "/api/detection/burst",
+      "method": "POST",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 0.082515
+    },
+    {
+      "name": "Burst - APPLICATION",
+      "endpoint": "/api/detection/burst",
+      "method": "POST",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 0.068443
+    }
+  ]
+}

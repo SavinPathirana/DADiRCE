@@ -1,0 +1,5 @@
+log_id,timestamp,date,time,attack_type,severity,confidence,model_used,source_ip,destination_ip,source_port,destination_port,protocol,packet_count,byte_count,duration,packets_per_second,mitigation_applied,false_positive,analyst_notes
+LOG-20260127005627734219,2026-01-27T00:56:27.734219,2026-01-27,00:56:27.734219,APPLICATION,medium,1.0,Unknown,20.72.119.9,4.141.46.137,0,80,unknown,0,0,0.0,0.0,False,False,
+LOG-20260127005627735838,2026-01-27T00:56:27.735838,2026-01-27,00:56:27.735838,APPLICATION,high,1.0,Decision Tree,20.72.119.9,unknown,0,0,unknown,0,0,0.0,0.0,False,False,
+LOG-20260302114336327647,2026-03-02T11:43:36.327647,2026-03-02,11:43:36.327647,APPLICATION,medium,1.0,Unknown,198.220.72.69,unknown,0,53,unknown,0,0,0.0,0.0,False,False,
+LOG-20260302114609071863,2026-03-02T11:46:09.071863,2026-03-02,11:46:09.071863,APPLICATION,medium,1.0,Unknown,20.72.201.156,unknown,0,80,unknown,0,0,0.0,0.0,False,False,

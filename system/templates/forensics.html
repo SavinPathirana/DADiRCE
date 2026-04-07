@@ -1,0 +1,422 @@
+{% extends "base.html" %}
+
+{% block title %}Forensics - DADiRCE{% endblock %}
+
+{% block extra_css %}
+<style>
+    .controls {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .controls input,
+    .controls select {
+        padding: 10px 14px;
+        border-radius: 6px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-card);
+        color: var(--text-primary);
+        font-size: 14px;
+    }
+
+    .controls input:focus,
+    .controls select:focus {
+        outline: none;
+        border-color: var(--accent-color);
+    }
+
+    .log-table-container {
+        overflow-x: auto;
+        max-height: 600px;
+        overflow-y: auto;
+    }
+
+    .log-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    .log-table th {
+        background: var(--bg-secondary);
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+        border-bottom: 2px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        color: var(--text-primary);
+    }
+
+    .log-table td {
+        padding: 12px;
+        border-bottom: 1px solid var(--border-color);
+        color: var(--text-secondary);
+    }
+
+    .log-table tr:hover {
+        background: var(--bg-secondary);
+    }
+
+    .attack-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .attack-tcp {
+        background: rgba(59, 130, 246, 0.15);
+        color: #3b82f6;
+    }
+
+    .attack-udp {
+        background: rgba(245, 158, 11, 0.15);
+        color: var(--warning-color);
+    }
+
+    .attack-app {
+        background: rgba(239, 68, 68, 0.15);
+        color: var(--danger-color);
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .stat-card {
+        background: var(--bg-card);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        text-align: center;
+    }
+
+    .stat-label {
+        color: var(--text-secondary);
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .stat-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text-secondary);
+    }
+
+    .top-attackers {
+        list-style: none;
+        padding: 0;
+    }
+
+    .top-attackers li {
+        padding: 12px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .top-attackers li:last-child {
+        border-bottom: none;
+    }
+
+    .attacker-ip {
+        font-weight: 600;
+        color: var(--text-primary);
+        font-family: monospace;
+    }
+
+    .attack-count {
+        background: var(--danger-color);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Attacks Logged</div>
+            <div class="stat-value" id="total-logs">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Unique Sources</div>
+            <div class="stat-value" id="unique-sources">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Today's Attacks</div>
+            <div class="stat-value" id="today-logs">0</div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header">
+            <h2>Search & Filter Logs</h2>
+            <button class="btn btn-secondary" onclick="exportLogs()">
+                Export CSV
+            </button>
+        </div>
+        <div class="card-body">
+            <div class="controls">
+                <select id="attack-type-filter" onchange="searchLogs()">
+                    <option value="">All Attack Types</option>
+                    <option value="TCP_SYN">TCP SYN</option>
+                    <option value="UDP">UDP</option>
+                    <option value="APPLICATION">Application</option>
+                </select>
+
+                <input type="text" id="ip-filter" placeholder="Filter by IP address" onkeyup="searchLogs()">
+
+                <input type="number" id="limit-filter" placeholder="Limit (default 50)" value="50" min="1" max="500"
+                    onchange="searchLogs()">
+
+                <button class="btn btn-primary" onclick="searchLogs()">
+                    Search
+                </button>
+
+                <button class="btn btn-secondary" onclick="clearFilters()">
+                    Clear Filters
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Attack Logs</h2>
+            <span id="log-count">0 records</span>
+        </div>
+        <div class="card-body">
+            <div class="log-table-container">
+                <table class="log-table" id="logs-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Attack Type</th>
+                            <th>Source IP</th>
+                            <th>Destination</th>
+                            <th>Port</th>
+                            <th>Confidence</th>
+                            <th>Model</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-body">
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <p>No logs found</p>
+                                    <p style="font-size: 14px; margin-top: 8px;">Attack logs will appear here</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 24px;">
+        <div class="card-header">
+            <h2>Top Attackers</h2>
+        </div>
+        <div class="card-body">
+            <ul class="top-attackers" id="top-attackers">
+                <li>
+                    <div class="empty-state" style="width: 100%; padding: 20px;">
+                        <p>No attack data available</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function loadForensics() {
+        try {
+            // Load statistics
+            const statsRes = await fetch('/api/forensics/stats');
+            const stats = await statsRes.json();
+
+            document.getElementById('total-logs').textContent = stats.total_attacks || 0;
+            document.getElementById('unique-sources').textContent = stats.unique_source_ips || 0;
+            document.getElementById('today-logs').textContent = stats.attacks_today || 0;
+
+            // Load recent logs
+            await searchLogs();
+
+            // Load top attackers
+            await loadTopAttackers();
+
+        } catch (error) {
+            console.error('Error loading forensics:', error);
+        }
+    }
+
+    async function searchLogs() {
+        try {
+            const attackType = document.getElementById('attack-type-filter').value;
+            const sourceIp = document.getElementById('ip-filter').value;
+            const limit = parseInt(document.getElementById('limit-filter').value) || 50;
+
+            const params = new URLSearchParams();
+            if (attackType) params.append('attack_type', attackType);
+            if (sourceIp) params.append('source_ip', sourceIp);
+            params.append('limit', limit);
+
+            const res = await fetch(`/api/forensics/search?${params}`);
+            const data = await res.json();
+
+            displayLogs(data.results);
+
+        } catch (error) {
+            console.error('Error searching logs:', error);
+        }
+    }
+
+    function displayLogs(logs) {
+        const tbody = document.getElementById('logs-body');
+        const countEl = document.getElementById('log-count');
+
+        if (!logs || logs.length === 0) {
+            tbody.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    <div class="empty-state">
+                        <p>No logs found</p>
+                        <p style="font-size: 14px; margin-top: 8px;">Try adjusting your filters</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+            countEl.textContent = '0 records';
+            return;
+        }
+
+        countEl.textContent = `${logs.length} record${logs.length !== 1 ? 's' : ''}`;
+
+        const getAttackClass = (type) => {
+            if (type === 'TCP_SYN') return 'attack-tcp';
+            if (type === 'UDP') return 'attack-udp';
+            return 'attack-app';
+        };
+
+        const html = logs.map(log => `
+        <tr>
+            <td>${new Date(log.timestamp).toLocaleString()}</td>
+            <td>
+                <span class="attack-badge ${getAttackClass(log.attack_type)}">
+                    ${log.attack_type}
+                </span>
+            </td>
+            <td style="font-family: monospace;">${log.source_ip}</td>
+            <td style="font-family: monospace;">${log.destination_ip || 'N/A'}</td>
+            <td>${log.destination_port || 'N/A'}</td>
+            <td>${(log.confidence * 100).toFixed(1)}%</td>
+            <td>${log.model_used || 'N/A'}</td>
+        </tr>
+    `).join('');
+
+        tbody.innerHTML = html;
+    }
+
+    async function loadTopAttackers() {
+        try {
+            const res = await fetch('/api/forensics/top-attackers?limit=10');
+            const data = await res.json();
+
+            const ul = document.getElementById('top-attackers');
+
+            if (!data.attackers || data.attackers.length === 0) {
+                ul.innerHTML = `
+                <li>
+                    <div class="empty-state" style="width: 100%; padding: 20px;">
+                        <p>No attack data available</p>
+                    </div>
+                </li>
+            `;
+                return;
+            }
+
+            const html = data.attackers.map(attacker => `
+            <li>
+                <span class="attacker-ip">${attacker.source_ip}</span>
+                <span class="attack-count">${attacker.attack_count} attack${attacker.attack_count !== 1 ? 's' : ''}</span>
+            </li>
+        `).join('');
+
+            ul.innerHTML = html;
+
+        } catch (error) {
+            console.error('Error loading top attackers:', error);
+        }
+    }
+
+    function clearFilters() {
+        document.getElementById('attack-type-filter').value = '';
+        document.getElementById('ip-filter').value = '';
+        document.getElementById('limit-filter').value = '50';
+        searchLogs();
+    }
+
+    async function exportLogs() {
+        try {
+            const attackType = document.getElementById('attack-type-filter').value;
+            const sourceIp = document.getElementById('ip-filter').value;
+            const limit = document.getElementById('limit-filter').value;
+
+            const params = new URLSearchParams();
+            if (attackType) params.append('attack_type', attackType);
+            if (sourceIp) params.append('source_ip', sourceIp);
+            if (limit) params.append('limit', limit);
+
+            const res = await fetch(`/api/forensics/export?${params}`);
+
+            if (!res.ok) {
+                alert('No logs to export');
+                return;
+            }
+
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `forensics_export_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            alert('Logs exported successfully!');
+
+        } catch (error) {
+            alert('Error exporting logs: ' + error.message);
+        }
+    }
+
+    // Load data on page load
+    loadForensics();
+
+    // Auto-refresh every 10 seconds
+    setInterval(loadForensics, 10000);
+</script>
+{% endblock %}

@@ -1,0 +1,6 @@
+log_id,timestamp,date,time,attack_type,severity,confidence,model_used,source_ip,destination_ip,source_port,destination_port,protocol,packet_count,byte_count,duration,packets_per_second,mitigation_applied,false_positive,analyst_notes
+LOG-20260128120321012067,2026-01-28T12:03:21.012067,2026-01-28,12:03:21.012067,UDP,medium,1.0,Unknown,121.250.102.157,unknown,0,8080,unknown,0,0,0.0,0.0,False,False,
+LOG-20260129022129379642,2026-01-29T02:21:29.379642,2026-01-29,02:21:29.379642,UDP,medium,1.0,Unknown,19.238.1.250,36.21.188.56,0,25,unknown,0,0,0.0,0.0,False,False,
+LOG-20260129022129385961,2026-01-29T02:21:29.385961,2026-01-29,02:21:29.385961,UDP,high,1.0,Decision Tree,19.238.1.250,unknown,0,0,unknown,0,0,0.0,0.0,False,False,
+LOG-20260129165559482883,2026-01-29T16:55:59.482883,2026-01-29,16:55:59.482883,UDP,high,0.9506647820719724,Decision Tree,192.168.1.250,unknown,0,0,unknown,0,0,0.0,0.0,False,False,
+LOG-20260129165559483985,2026-01-29T16:55:59.483985,2026-01-29,16:55:59.483985,UDP,medium,0.9506647820719724,Hybrid CNN-RF,192.168.1.250,unknown,0,0,TCP,0,0,0.0,0.0,False,False,

@@ -1,0 +1,48 @@
+2025-12-03 06:06:49.841 | INFO     | __main__:<module>:343 - Loading scaled dataset...
+2025-12-03 06:06:51.217 | INFO     | __main__:<module>:345 - ✓ Loaded 60,000 samples with 78 columns
+2025-12-03 06:06:51.232 | INFO     | __main__:__init__:34 - Initialized pca feature selector (keeping 30 features)
+2025-12-03 06:06:51.232 | INFO     | __main__:fit:44 - Fitting pca feature selector...
+2025-12-03 06:06:51.234 | INFO     | __main__:fit:51 - Found 76 features to process
+2025-12-03 06:06:51.479 | INFO     | __main__:fit:59 - Target classes: ['APPLICATION', 'TCP_SYN', 'UDP']
+2025-12-03 06:06:51.479 | INFO     | __main__:_fit_pca:74 - Fitting PCA to reduce 76 features to 30 components...
+2025-12-03 06:06:51.483 | ERROR    | __main__:<module>:431 - ❌ Error: could not convert string to float: '172.16.0.5-192.168.50.4-35564-20106-6'
+2025-12-03 06:12:17.581 | INFO     | __main__:<module>:355 - Loading scaled dataset...
+2025-12-03 06:12:19.010 | INFO     | __main__:<module>:357 - ✓ Loaded 60,000 samples with 78 columns
+2025-12-03 06:12:19.026 | INFO     | __main__:__init__:34 - Initialized pca feature selector (keeping 30 features)
+2025-12-03 06:12:19.026 | INFO     | __main__:fit:44 - Fitting pca feature selector...
+2025-12-03 06:12:19.067 | WARNING  | __main__:fit:55 - Dropping 6 non-numeric features (PCA/SelectKBest only): [' Destination IP', ' Timestamp', ' Source IP', 'Flow ID', 'SimillarHTTP', ' Label']
+2025-12-03 06:12:19.067 | INFO     | __main__:fit:59 - Found 70 numeric features to process
+2025-12-03 06:12:19.084 | INFO     | __main__:fit:68 - Target classes: ['APPLICATION', 'TCP_SYN', 'UDP']
+2025-12-03 06:12:19.084 | INFO     | __main__:_fit_pca:83 - Fitting PCA to reduce 70 features to 30 components...
+2025-12-03 06:12:19.125 | INFO     | __main__:_fit_pca:102 - ✓ PCA fitted: 30 components explain 98.61% of variance
+2025-12-03 06:12:19.125 | INFO     | __main__:fit:78 - Feature selection fitted successfully!
+2025-12-03 06:12:19.130 | INFO     | __main__:transform:146 - Transforming data...
+2025-12-03 06:12:19.195 | INFO     | __main__:transform:175 - ✓ Transformed to 30 features
+2025-12-03 06:12:19.195 | INFO     | __main__:visualize_importance:191 - Creating visualization...
+2025-12-03 06:12:20.838 | INFO     | __main__:_plot_pca_variance:233 - ✓ PCA variance plot saved to results\figures\pca_variance.png
+2025-12-03 06:12:29.913 | INFO     | __main__:save:295 - ✓ Feature selector saved to models\feature_selector_pca.pkl
+2025-12-03 06:12:29.918 | INFO     | __main__:save:296 - ✓ Metadata saved to models\feature_selector_pca_metadata.json
+2025-12-03 06:12:29.923 | INFO     | __main__:save:297 - ✓ Label encoder saved to models\label_encoder.pkl
+2025-12-03 06:12:32.871 | INFO     | __main__:<module>:388 - ✓ PCA dataset saved to data\processed\pca_dataset.csv
+2025-12-03 06:12:32.871 | INFO     | __main__:__init__:34 - Initialized selectkbest feature selector (keeping 30 features)
+2025-12-03 06:12:32.871 | INFO     | __main__:fit:44 - Fitting selectkbest feature selector...
+2025-12-03 06:12:32.928 | WARNING  | __main__:fit:55 - Dropping 6 non-numeric features (PCA/SelectKBest only): [' Destination IP', ' Timestamp', ' Source IP', 'Flow ID', 'SimillarHTTP', ' Label']
+2025-12-03 06:12:32.928 | INFO     | __main__:fit:59 - Found 70 numeric features to process
+2025-12-03 06:12:32.950 | INFO     | __main__:fit:68 - Target classes: ['APPLICATION', 'TCP_SYN', 'UDP']
+2025-12-03 06:12:32.950 | INFO     | __main__:_fit_selectkbest:107 - Selecting top 30 features from 70...
+2025-12-03 06:12:33.035 | INFO     | __main__:_fit_selectkbest:130 - ✓ Selected 30 features
+2025-12-03 06:12:33.036 | INFO     | __main__:_fit_selectkbest:131 - Top 5 most important features:
+2025-12-03 06:12:33.036 | INFO     | __main__:_fit_selectkbest:133 -   •  ACK Flag Count: 316594.49
+2025-12-03 06:12:33.037 | INFO     | __main__:_fit_selectkbest:133 -   •  Protocol: 106209.52
+2025-12-03 06:12:33.037 | INFO     | __main__:_fit_selectkbest:133 -   • Unnamed: 0: 27521.98
+2025-12-03 06:12:33.037 | INFO     | __main__:_fit_selectkbest:133 -   •  Fwd Packet Length Max: 15368.36
+2025-12-03 06:12:33.038 | INFO     | __main__:_fit_selectkbest:133 -   •  Packet Length Mean: 14733.18
+2025-12-03 06:12:33.038 | INFO     | __main__:fit:78 - Feature selection fitted successfully!
+2025-12-03 06:12:33.041 | INFO     | __main__:transform:146 - Transforming data...
+2025-12-03 06:12:33.101 | INFO     | __main__:transform:175 - ✓ Transformed to 30 features
+2025-12-03 06:12:33.101 | INFO     | __main__:visualize_importance:191 - Creating visualization...
+2025-12-03 06:12:33.670 | INFO     | __main__:_plot_feature_scores:264 - ✓ Feature importance plot saved to results\figures\feature_importance.png
+2025-12-03 06:12:41.347 | INFO     | __main__:save:295 - ✓ Feature selector saved to models\feature_selector_kbest.pkl
+2025-12-03 06:12:41.351 | INFO     | __main__:save:296 - ✓ Metadata saved to models\feature_selector_kbest_metadata.json
+2025-12-03 06:12:41.356 | INFO     | __main__:save:297 - ✓ Label encoder saved to models\label_encoder.pkl
+2025-12-03 06:12:44.245 | INFO     | __main__:<module>:416 - ✓ SelectKBest dataset saved to data\processed\selected_dataset.csv

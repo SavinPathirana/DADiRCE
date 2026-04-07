@@ -1,0 +1,55 @@
+2025-12-02 02:18:04.263 | ERROR    | __main__:check_files_exist:27 - Missing file: Syn.csv
+2025-12-02 02:18:04.263 | ERROR    | __main__:check_files_exist:27 - Missing file: DrDoS_UDP.csv
+2025-12-02 02:18:04.263 | ERROR    | __main__:check_files_exist:27 - Missing file: WebDDoS.csv
+2025-12-02 02:21:18.314 | ERROR    | __main__:check_files_exist:26 - Missing file: Syn_112.csv
+2025-12-02 02:21:18.314 | ERROR    | __main__:check_files_exist:26 - Missing file: DrDoS_UDP_112.csv
+2025-12-02 02:21:18.314 | ERROR    | __main__:check_files_exist:26 - Missing file: WebDDoS.csv
+2025-12-02 02:32:13.037 | ERROR    | __main__:check_files_exist:26 - Missing file: Syn_112.csv
+2025-12-02 02:32:13.037 | ERROR    | __main__:check_files_exist:26 - Missing file: DrDoS_UDP_112.csv
+2025-12-02 02:32:13.037 | ERROR    | __main__:check_files_exist:26 - Missing file: WebDDoS.csv
+2025-12-02 02:32:26.534 | ERROR    | __main__:check_files_exist:27 - Missing file: Syn.csv
+2025-12-02 02:32:26.536 | ERROR    | __main__:check_files_exist:27 - Missing file: DrDoS_UDP.csv
+2025-12-02 02:32:26.536 | ERROR    | __main__:check_files_exist:27 - Missing file: WebDDoS.csv
+2025-12-02 02:33:31.993 | ERROR    | __main__:check_files_exist:26 - Missing file: Syn.csv
+2025-12-02 02:33:31.993 | ERROR    | __main__:check_files_exist:26 - Missing file: DrDoS_UDP.csv
+2025-12-02 02:44:16.314 | INFO     | __main__:scan_available_files:23 - Scanning dataset folders...
+2025-12-02 02:44:16.314 | WARNING  | __main__:scan_available_files:29 - Folder not found: 03-11
+2025-12-02 02:44:16.314 | WARNING  | __main__:scan_available_files:29 - Folder not found: 01-12
+2025-12-02 02:44:16.314 | WARNING  | __main__:load_three_class_dataset:198 - No files found for TCP_SYN
+2025-12-02 02:44:16.314 | WARNING  | __main__:load_three_class_dataset:198 - No files found for UDP
+2025-12-02 02:44:16.314 | WARNING  | __main__:load_three_class_dataset:198 - No files found for APPLICATION
+2025-12-02 02:44:16.314 | ERROR    | __main__:<module>:310 - Error: No data loaded! Check file paths.
+2025-12-02 02:45:44.312 | INFO     | __main__:scan_available_files:23 - Scanning dataset folders...
+2025-12-02 02:45:44.314 | WARNING  | __main__:scan_available_files:29 - Folder not found: 03-11
+2025-12-02 02:45:44.314 | WARNING  | __main__:scan_available_files:29 - Folder not found: 01-12
+2025-12-02 02:45:44.314 | WARNING  | __main__:load_three_class_dataset:198 - No files found for TCP_SYN
+2025-12-02 02:45:44.314 | WARNING  | __main__:load_three_class_dataset:198 - No files found for UDP
+2025-12-02 02:45:44.314 | WARNING  | __main__:load_three_class_dataset:198 - No files found for APPLICATION
+2025-12-02 02:45:44.314 | ERROR    | __main__:<module>:310 - Error: No data loaded! Check file paths.
+2025-12-02 02:51:36.182 | INFO     | __main__:scan_available_files:18 - Scanning dataset folders recursively...
+2025-12-02 02:51:36.182 | WARNING  | __main__:scan_available_files:37 - No CSV files found in C:\Users\savin\OneDrive\Documents\FYP\DADiRCE\src\utils\data\raw
+2025-12-02 02:51:36.188 | WARNING  | __main__:load_three_class_dataset:171 - No files found for TCP_SYN
+2025-12-02 02:51:36.189 | WARNING  | __main__:load_three_class_dataset:171 - No files found for UDP
+2025-12-02 02:51:36.190 | WARNING  | __main__:load_three_class_dataset:171 - No files found for APPLICATION
+2025-12-02 02:51:36.191 | ERROR    | __main__:<module>:271 - Error: No data loaded! Check file paths.
+2025-12-02 02:58:01.422 | INFO     | __main__:scan_available_files:20 - Scanning dataset folders recursively in C:\Users\savin\OneDrive\Documents\FYP\DADiRCE\data\raw ...
+2025-12-02 02:58:01.485 | INFO     | __main__:load_file:149 - Loading 01-12/Syn.csv...
+2025-12-02 02:58:01.630 | INFO     | __main__:load_file:154 -   Loaded 10,000 records
+2025-12-02 02:58:01.630 | INFO     | __main__:load_file:149 - Loading 03-11/Syn.csv...
+2025-12-02 02:58:01.799 | INFO     | __main__:load_file:154 -   Loaded 10,000 records
+2025-12-02 02:58:01.808 | INFO     | __main__:load_file:149 - Loading 01-12/DrDoS_UDP.csv...
+2025-12-02 02:58:01.930 | INFO     | __main__:load_file:154 -   Loaded 10,000 records
+2025-12-02 02:58:01.930 | INFO     | __main__:load_file:149 - Loading 01-12/UDPLag.csv...
+2025-12-02 02:58:02.065 | INFO     | __main__:load_file:154 -   Loaded 10,000 records
+2025-12-02 02:58:02.065 | INFO     | __main__:load_file:149 - Loading 03-11/UDP.csv...
+2025-12-02 02:58:02.181 | INFO     | __main__:load_file:154 -   Loaded 10,000 records
+2025-12-02 02:58:02.182 | INFO     | __main__:load_file:149 - Loading 03-11/UDPLag.csv...
+2025-12-02 02:58:02.323 | INFO     | __main__:load_file:154 -   Loaded 10,000 records
+2025-12-02 02:58:02.338 | INFO     | __main__:load_file:149 - Loading 01-12/DrDoS_DNS.csv...
+2025-12-02 02:58:02.480 | INFO     | __main__:load_file:154 -   Loaded 10,000 records
+2025-12-02 02:58:02.482 | INFO     | __main__:load_file:149 - Loading 01-12/DrDoS_NTP.csv...
+2025-12-02 02:58:02.617 | INFO     | __main__:load_file:154 -   Loaded 10,000 records
+2025-12-02 02:58:02.617 | INFO     | __main__:load_file:149 - Loading 01-12/DrDoS_LDAP.csv...
+2025-12-02 02:58:02.735 | INFO     | __main__:load_file:154 -   Loaded 10,000 records
+2025-12-02 02:58:02.737 | INFO     | __main__:load_file:149 - Loading 03-11/LDAP.csv...
+2025-12-02 02:58:02.869 | INFO     | __main__:load_file:154 -   Loaded 10,000 records

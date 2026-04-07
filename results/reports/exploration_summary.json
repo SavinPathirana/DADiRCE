@@ -1,0 +1,12 @@
+{
+  "total_samples": 300000,
+  "total_features": 89,
+  "attack_types": [
+    "TCP_SYN",
+    "UDP",
+    "APPLICATION"
+  ],
+  "missing_values": 1,
+  "infinite_values": 2,
+  "memory_mb": 327.70134449005127
+}

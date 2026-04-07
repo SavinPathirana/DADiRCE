@@ -1,0 +1,137 @@
+{
+  "test_type": "anomaly",
+  "anomaly_test": {
+    "detected": 10,
+    "total": 10,
+    "rate": 100.0,
+    "details": [
+      {
+        "sample": 1,
+        "is_anomaly": true,
+        "attack_type": "ZERO_DAY_SUSPECT",
+        "tier": 3,
+        "confidence": 0.8,
+        "reconstruction_error": 92656.0546875
+      },
+      {
+        "sample": 2,
+        "is_anomaly": true,
+        "attack_type": "ZERO_DAY_SUSPECT",
+        "tier": 3,
+        "confidence": 0.8,
+        "reconstruction_error": 756256.125
+      },
+      {
+        "sample": 3,
+        "is_anomaly": true,
+        "attack_type": "ZERO_DAY_SUSPECT",
+        "tier": 3,
+        "confidence": 0.8,
+        "reconstruction_error": 351928.0
+      },
+      {
+        "sample": 4,
+        "is_anomaly": true,
+        "attack_type": "ZERO_DAY_SUSPECT",
+        "tier": 3,
+        "confidence": 0.8,
+        "reconstruction_error": 175682.34375
+      },
+      {
+        "sample": 5,
+        "is_anomaly": true,
+        "attack_type": "ZERO_DAY_SUSPECT",
+        "tier": 3,
+        "confidence": 0.8,
+        "reconstruction_error": 19361.849609375
+      },
+      {
+        "sample": 6,
+        "is_anomaly": true,
+        "attack_type": "ZERO_DAY_SUSPECT",
+        "tier": 3,
+        "confidence": 0.8,
+        "reconstruction_error": 150181.328125
+      },
+      {
+        "sample": 7,
+        "is_anomaly": true,
+        "attack_type": "ZERO_DAY_SUSPECT",
+        "tier": 3,
+        "confidence": 0.8,
+        "reconstruction_error": 165210.984375
+      },
+      {
+        "sample": 8,
+        "is_anomaly": true,
+        "attack_type": "ZERO_DAY_SUSPECT",
+        "tier": 3,
+        "confidence": 0.8,
+        "reconstruction_error": 985192.5
+      },
+      {
+        "sample": 9,
+        "is_anomaly": true,
+        "attack_type": "ZERO_DAY_SUSPECT",
+        "tier": 3,
+        "confidence": 0.8,
+        "reconstruction_error": 105411.7578125
+      },
+      {
+        "sample": 10,
+        "is_anomaly": true,
+        "attack_type": "ZERO_DAY_SUSPECT",
+        "tier": 3,
+        "confidence": 0.8,
+        "reconstruction_error": 924794.125
+      }
+    ]
+  },
+  "normal_test": {
+    "false_positives": 0,
+    "total": 5,
+    "rate": 0.0,
+    "details": [
+      {
+        "sample": 1,
+        "is_false_positive": false,
+        "attack_type": "APPLICATION",
+        "tier": 1,
+        "confidence": 1.0,
+        "reconstruction_error": 0
+      },
+      {
+        "sample": 2,
+        "is_false_positive": false,
+        "attack_type": "APPLICATION",
+        "tier": 1,
+        "confidence": 1.0,
+        "reconstruction_error": 0
+      },
+      {
+        "sample": 3,
+        "is_false_positive": false,
+        "attack_type": "APPLICATION",
+        "tier": 1,
+        "confidence": 1.0,
+        "reconstruction_error": 0
+      },
+      {
+        "sample": 4,
+        "is_false_positive": false,
+        "attack_type": "APPLICATION",
+        "tier": 1,
+        "confidence": 1.0,
+        "reconstruction_error": 0
+      },
+      {
+        "sample": 5,
+        "is_false_positive": false,
+        "attack_type": "APPLICATION",
+        "tier": 1,
+        "confidence": 1.0,
+        "reconstruction_error": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts - DADiRCE{% endblock %}
+
+{% block extra_css %}
+<style>
+    .alert-item {
+        background: var(--bg-card);
+        border-left: 4px solid var(--border-color);
+        padding: 16px;
+        margin-bottom: 12px;
+        border-radius: 6px;
+        transition: all 0.2s;
+    }
+
+    .alert-item:hover {
+        transform: translateX(4px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .alert-item.high {
+        border-left-color: var(--danger-color);
+    }
+
+    .alert-item.medium {
+        border-left-color: var(--warning-color);
+    }
+
+    .alert-item.low {
+        border-left-color: #3b82f6;
+    }
+
+    .alert-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .alert-type {
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 15px;
+    }
+
+    .alert-time {
+        font-size: 13px;
+        color: var(--text-secondary);
+    }
+
+    .alert-details {
+        font-size: 14px;
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-right: 8px;
+    }
+
+    .badge-high {
+        background: rgba(239, 68, 68, 0.15);
+        color: var(--danger-color);
+    }
+
+    .badge-medium {
+        background: rgba(245, 158, 11, 0.15);
+        color: var(--warning-color);
+    }
+
+    .badge-low {
+        background: rgba(59, 130, 246, 0.15);
+        color: #3b82f6;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .stat-card {
+        background: var(--bg-card);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        text-align: center;
+    }
+
+    .stat-label {
+        color: var(--text-secondary);
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .stat-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text-secondary);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Alerts</div>
+            <div class="stat-value" id="total-alerts">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Alerts Today</div>
+            <div class="stat-value" id="alerts-today">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">High Severity</div>
+            <div class="stat-value" style="color: var(--danger-color);" id="high-severity">0</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Recent Alerts</h2>
+            {% if session.get('role') == 'admin' %}
+            <button class="btn btn-primary" onclick="sendTestAlert()">
+                Send Test Alert
+            </button>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            <div id="alerts-list">
+                <div class="empty-state">
+                    <p>No alerts yet</p>
+                    <p style="font-size: 14px; margin-top: 8px;">System is monitoring for threats</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Fetch alert stats and recent alerts from the API, then update the page.
+    // This runs on load and every 5 seconds to keep the view fresh.
+    async function loadAlerts() {
+        try {
+            const statsRes = await fetch('/api/alerts/stats');
+            const stats = await statsRes.json();
+
+            document.getElementById('total-alerts').textContent = stats.total_alerts;
+            document.getElementById('alerts-today').textContent = stats.alerts_today;
+
+            let highCount = 0;
+            if (stats.alerts_by_type) {
+                Object.values(stats.alerts_by_type).forEach(count => highCount += count);
+            }
+            document.getElementById('high-severity').textContent = highCount;
+
+            const alertsRes = await fetch('/api/alerts/recent?limit=20');
+            const alertsData = await alertsRes.json();
+
+            displayAlerts(alertsData.alerts);
+
+        } catch (error) {
+            console.error('Error loading alerts:', error);
+        }
+    }
+
+    function displayAlerts(alerts) {
+        const container = document.getElementById('alerts-list');
+
+        if (!alerts || alerts.length === 0) {
+            container.innerHTML = `
+            <div class="empty-state">
+                <p>No alerts yet</p>
+                <p style="font-size: 14px; margin-top: 8px;">System is monitoring for threats</p>
+            </div>
+        `;
+            return;
+        }
+
+        const html = alerts.map(alert => `
+        <div class="alert-item ${alert.severity}">
+            <div class="alert-header">
+                <div>
+                    <span class="badge badge-${alert.severity}">${alert.severity.toUpperCase()}</span>
+                    <span class="alert-type">${alert.attack_type}</span>
+                </div>
+                <span class="alert-time">${new Date(alert.timestamp).toLocaleString()}</span>
+            </div>
+            <div class="alert-details">
+                <strong>Source:</strong> ${alert.source_ip} → 
+                <strong>Port:</strong> ${alert.destination_port || 'N/A'} | 
+                <strong>Confidence:</strong> ${(alert.confidence * 100).toFixed(1)}%
+            </div>
+        </div>
+    `).join('');
+
+        container.innerHTML = html;
+    }
+
+    async function sendTestAlert() {
+        try {
+            const res = await fetch('/api/alerts/test', { method: 'POST' });
+            if (res.ok) {
+                alert('Test alert sent!');
+                setTimeout(loadAlerts, 1000);
+            } else {
+                alert('Failed to send test alert');
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+        }
+    }
+
+    // Poll every 5 seconds so new alerts show up without a manual refresh
+    loadAlerts();
+    setInterval(loadAlerts, 5000);
+</script>
+{% endblock %}

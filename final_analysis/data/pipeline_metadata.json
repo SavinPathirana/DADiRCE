@@ -1,0 +1,43 @@
+{
+  "features": [
+    "Source Port",
+    "Protocol",
+    "Flow Duration",
+    "Total Length of Fwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Fwd IAT Total",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "Fwd IAT Max",
+    "Min Packet Length",
+    "Max Packet Length",
+    "Packet Length Mean",
+    "ACK Flag Count",
+    "Average Packet Size",
+    "Avg Fwd Segment Size",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "act_data_pkt_fwd",
+    "Idle Mean",
+    "Idle Std",
+    "Idle Max",
+    "Idle Min",
+    "Inbound"
+  ],
+  "n_features": 29,
+  "train_samples": 42000,
+  "val_samples": 9000,
+  "test_samples": 9000,
+  "leakage_fixes": [
+    "Removed Unnamed: 0 (CSV index leaking class labels)",
+    "StandardScaler fitted on train only",
+    "SelectKBest fitted on train only",
+    "SMOTE applied to train only"
+  ]
+}

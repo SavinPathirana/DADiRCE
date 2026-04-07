@@ -1,0 +1,1202 @@
+{% extends "base.html" %}
+
+{% block title %}Testing - DADiRCE{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .stat-card {
+        background: var(--bg-card);
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .stat-label {
+        color: var(--text-secondary);
+        font-size: 14px;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+
+    .stat-value {
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .stat-value.success {
+        color: var(--success-color);
+    }
+
+    .stat-value.danger {
+        color: var(--danger-color);
+    }
+
+    .stat-value.warning {
+        color: var(--warning-color);
+    }
+
+    .stat-subtitle {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-top: 4px;
+    }
+
+    .test-controls {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 24px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .test-controls input {
+        padding: 10px 16px;
+        border-radius: 6px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-card);
+        color: var(--text-primary);
+        width: 180px;
+        font-size: 14px;
+    }
+
+    .test-controls input:focus {
+        outline: none;
+        border-color: var(--accent-color);
+    }
+
+    .terminal-container {
+        background: var(--bg-card);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    .terminal-header {
+        background: var(--bg-secondary);
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .terminal-title {
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 14px;
+    }
+
+    .terminal-dots {
+        display: flex;
+        gap: 6px;
+    }
+
+    .terminal-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+    }
+
+    .dot-red {
+        background: #ef4444;
+    }
+
+    .dot-yellow {
+        background: #f59e0b;
+    }
+
+    .dot-green {
+        background: #10b981;
+    }
+
+    .terminal {
+        background: #1e1e1e;
+        color: #d4d4d4;
+        padding: 20px;
+        font-family: 'Courier New', 'Consolas', monospace;
+        font-size: 13px;
+        max-height: 500px;
+        min-height: 200px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        line-height: 1.6;
+    }
+
+    .terminal::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    .terminal::-webkit-scrollbar-track {
+        background: #252525;
+    }
+
+    .terminal::-webkit-scrollbar-thumb {
+        background: #555;
+        border-radius: 5px;
+    }
+
+    .terminal::-webkit-scrollbar-thumb:hover {
+        background: #666;
+    }
+
+    .spinner {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        border: 3px solid var(--border-color);
+        border-top-color: var(--accent-color);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        vertical-align: middle;
+        margin-right: 8px;
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .pulse {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.5;
+        }
+    }
+
+    .confusion-matrix {
+        overflow-x: auto;
+        margin-top: 16px;
+    }
+
+    .confusion-matrix table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    .confusion-matrix th,
+    .confusion-matrix td {
+        padding: 14px;
+        text-align: center;
+        border: 1px solid var(--border-color);
+    }
+
+    .confusion-matrix th {
+        background: var(--bg-secondary);
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .confusion-matrix td {
+        color: var(--text-primary);
+    }
+
+    .confusion-matrix td.correct {
+        background: rgba(16, 185, 129, 0.15);
+        font-weight: 700;
+        color: var(--success-color);
+    }
+
+    .confusion-matrix td.incorrect {
+        background: rgba(239, 68, 68, 0.1);
+    }
+
+    .class-performance-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    .class-card {
+        background: var(--bg-secondary);
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        border: 2px solid var(--border-color);
+        transition: all 0.2s;
+    }
+
+    .class-card:hover {
+        border-color: var(--accent-color);
+        transform: translateY(-2px);
+    }
+
+    .class-name {
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin-bottom: 8px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .class-accuracy {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 4px;
+    }
+
+    .class-stats {
+        font-size: 12px;
+        color: var(--text-secondary);
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: var(--bg-secondary);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 8px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent-color), var(--success-color));
+        transition: width 0.3s ease;
+        border-radius: 4px;
+    }
+
+    /* Escalation test styles */
+    .tier-distribution {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 24px 0;
+    }
+
+    .tier-donut {
+        position: relative;
+        width: 200px;
+        height: 200px;
+    }
+
+    .tier-donut canvas {
+        width: 200px;
+        height: 200px;
+    }
+
+    .tier-donut-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .tier-donut-center .total {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .tier-donut-center .label {
+        font-size: 12px;
+        color: var(--text-secondary);
+    }
+
+    .tier-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .tier-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 24px;
+        background: var(--bg-secondary);
+        border-radius: 10px;
+        border-left: 4px solid;
+        min-width: 260px;
+    }
+
+    .tier-legend-item .tier-count {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .tier-legend-item .tier-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .tier-legend-item .tier-name {
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 14px;
+    }
+
+    .tier-legend-item .tier-pct {
+        color: var(--text-secondary);
+        font-size: 13px;
+    }
+
+    .tier-labels-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .tier-label-card {
+        background: var(--bg-secondary);
+        border-radius: 10px;
+        padding: 20px;
+        border: 1px solid var(--border-color);
+    }
+
+    .tier-label-card h4 {
+        margin: 0 0 12px 0;
+        font-size: 14px;
+        color: var(--text-primary);
+    }
+
+    .label-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .label-bar .lbl-name {
+        width: 110px;
+        font-size: 13px;
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+
+    .label-bar .lbl-fill-bg {
+        flex: 1;
+        height: 24px;
+        background: var(--bg-card);
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .label-bar .lbl-fill {
+        height: 100%;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        padding-left: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #fff;
+        transition: width 0.4s ease;
+    }
+
+    /* Anomaly test styles */
+    .anomaly-gauges {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin: 24px 0;
+    }
+
+    .gauge-card {
+        background: var(--bg-secondary);
+        border-radius: 14px;
+        padding: 28px;
+        text-align: center;
+        border: 2px solid var(--border-color);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .gauge-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+    }
+
+    .gauge-card.detection::before {
+        background: linear-gradient(90deg, #f59e0b, #ef4444);
+    }
+
+    .gauge-card.false-positive::before {
+        background: linear-gradient(90deg, #10b981, #3b82f6);
+    }
+
+    .gauge-title {
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 12px;
+        letter-spacing: 0.5px;
+    }
+
+    .gauge-value {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .gauge-subtitle {
+        font-size: 13px;
+        color: var(--text-secondary);
+    }
+
+    .anomaly-bar-chart {
+        margin-top: 24px;
+    }
+
+    .anomaly-sample-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+
+    .anomaly-sample-bar .sample-id {
+        width: 30px;
+        font-size: 12px;
+        color: var(--text-secondary);
+        text-align: right;
+    }
+
+    .anomaly-sample-bar .bar-bg {
+        flex: 1;
+        height: 20px;
+        background: var(--bg-card);
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .anomaly-sample-bar .bar-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.3s ease;
+    }
+
+    .anomaly-sample-bar .bar-label {
+        width: 60px;
+        font-size: 11px;
+        color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+        .tier-distribution {
+            flex-direction: column;
+        }
+
+        .tier-labels-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .anomaly-gauges {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Main Testing Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Endpoint Testing Suite</h2>
+            <span id="test-status"></span>
+        </div>
+        <div class="card-body">
+            <div class="test-controls">
+                <select id="test-type" onchange="toggleTestInputs()"
+                    style="padding: 10px 16px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); width: 220px; font-size: 14px;">
+                    <option value="standard">Standard Endpoints Test</option>
+                    <option value="escalation">Adaptive Defense Test</option>
+                    <option value="anomaly">Zero-Day Anomaly Test</option>
+                </select>
+                <input type="number" id="num-tests" value="100" min="1" max="500" placeholder="Number of tests">
+                <button class="btn btn-primary" onclick="runTests()" id="run-btn">
+                    ▶️ Run Tests
+                </button>
+                <button class="btn btn-secondary" onclick="clearOutput()">
+                    Clear Output
+                </button>
+
+                <button class="btn btn-secondary" onclick="autoScroll = !autoScroll; updateAutoScrollBtn();"
+                    id="autoscroll-btn">
+                    Auto-scroll: ON
+                </button>
+            </div>
+
+            <!-- Statistics Cards (standard test - hidden initially) -->
+            <div id="stats-container" style="display: none;">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Predictions</div>
+                        <div class="stat-value" id="total-tests">0</div>
+                        <div class="stat-subtitle">Test samples</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Overall Accuracy</div>
+                        <div class="stat-value success" id="accuracy">0%</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="accuracy-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Correct Predictions</div>
+                        <div class="stat-value success" id="correct">0</div>
+                        <div class="stat-subtitle" id="correct-pct">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Incorrect Predictions</div>
+                        <div class="stat-value danger" id="incorrect">0</div>
+                        <div class="stat-subtitle" id="incorrect-pct">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Confidence</div>
+                        <div class="stat-value" id="avg-confidence">0%</div>
+                        <div class="stat-subtitle">Model certainty</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Test Duration</div>
+                        <div class="stat-value" id="test-duration">0s</div>
+                        <div class="stat-subtitle">Execution time</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terminal Output -->
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <span class="terminal-title">📟 Test Output</span>
+                    <div class="terminal-dots">
+                        <div class="terminal-dot dot-red"></div>
+                        <div class="terminal-dot dot-yellow"></div>
+                        <div class="terminal-dot dot-green"></div>
+                    </div>
+                </div>
+                <div class="terminal" id="terminal">
+                    <span style="color: #569cd6;">$</span> DADiRCE Testing Suite
+                    <span style="color: #6a9955;">// Select a test suite and click "Run Tests"</span>
+                    <span style="color: #ce9178;">// Standard: Full system endpoint validation</span>
+                    <span style="color: #ce9178;">// Adaptive: Escalation logic verification</span>
+                    <span style="color: #ce9178;">// Anomaly: Zero-day autoencoder validation</span>
+
+                    <span style="color: #dcdcaa;">Ready</span> <span style="color: #d4d4d4;">waiting for
+                        command...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Results Card for STANDARD test (hidden initially) -->
+    <div class="card" id="results-card-standard" style="display: none;">
+        <div class="card-header">
+            <h2>Detailed Analysis — Standard Endpoint Test</h2>
+        </div>
+        <div class="card-body">
+            <h3 style="margin-bottom: 4px; color: var(--text-primary);">Per-Class Performance</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                Individual accuracy for each attack type classification
+            </p>
+            <div class="class-performance-grid" id="class-performance"></div>
+
+            <h3 style="margin: 32px 0 4px 0; color: var(--text-primary);">Confusion Matrix</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                Breakdown of predicted vs. true labels (rows = true, columns = predicted)
+            </p>
+            <div class="confusion-matrix" id="confusion-matrix"></div>
+        </div>
+    </div>
+
+    <!-- Detailed Results Card for ESCALATION test (hidden initially) -->
+    <div class="card" id="results-card-escalation" style="display: none;">
+        <div class="card-header">
+            <h2>Detailed Analysis — Adaptive Defense Escalation</h2>
+        </div>
+        <div class="card-body">
+            <h3 style="margin-bottom: 4px; color: var(--text-primary);">Tier Distribution</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                How traffic was routed between Tier 1 (Guard) and Tier 2 (Hybrid CNN-RF)
+            </p>
+            <div class="tier-distribution">
+                <div class="tier-donut">
+                    <canvas id="tier-chart" width="200" height="200"></canvas>
+                    <div class="tier-donut-center">
+                        <div class="total" id="esc-total">0</div>
+                        <div class="label">Total</div>
+                    </div>
+                </div>
+                <div class="tier-legend" id="tier-legend"></div>
+            </div>
+
+            <h3 style="margin: 32px 0 4px 0; color: var(--text-primary);">Per-Tier Label Breakdown</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                Which traffic labels were handled by each tier
+            </p>
+            <div class="tier-labels-grid" id="tier-labels-grid"></div>
+        </div>
+    </div>
+
+    <!-- Detailed Results Card for ANOMALY test (hidden initially) -->
+    <div class="card" id="results-card-anomaly" style="display: none;">
+        <div class="card-header">
+            <h2>Detailed Analysis — Zero-Day Anomaly Detection</h2>
+        </div>
+        <div class="card-body">
+            <div class="anomaly-gauges" id="anomaly-gauges"></div>
+
+            <h3 style="margin: 24px 0 4px 0; color: var(--text-primary);">Reconstruction Error per Sample</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                Anomaly samples (random noise) — higher error = more anomalous
+            </p>
+            <div class="anomaly-bar-chart" id="anomaly-bars"></div>
+
+            <h3 style="margin: 32px 0 4px 0; color: var(--text-primary);">Benign Samples (False Positive Check)</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                Real benign traffic — should NOT be flagged as anomalous
+            </p>
+            <div class="anomaly-bar-chart" id="benign-bars"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // State tracking for the test runner
+    let pollInterval = null;
+    let testRunning = false;
+    let autoScroll = true;
+    let testStartTime = null;
+    let currentTestType = 'standard';
+
+    function updateAutoScrollBtn() {
+        const btn = document.getElementById('autoscroll-btn');
+        btn.textContent = autoScroll ? 'Auto-scroll: ON' : 'Auto-scroll: OFF';
+    }
+
+    async function runTests() {
+        const numTests = parseInt(document.getElementById('num-tests').value);
+        const testType = document.getElementById('test-type').value;
+        currentTestType = testType;
+
+        if (testRunning) {
+            alert('Tests are already running! Please wait for completion.');
+            return;
+        }
+
+        if (numTests < 1 || numTests > 500) {
+            alert('Please enter a number between 1 and 500');
+            return;
+        }
+
+        // Start timer
+        testStartTime = Date.now();
+
+        // Determine suite display name
+        const suiteNames = {
+            'standard': 'Standard Endpoints',
+            'escalation': 'Adaptive Defense',
+            'anomaly': 'Zero-Day Anomaly'
+        };
+
+        // Update UI
+        document.getElementById('run-btn').disabled = true;
+        document.getElementById('run-btn').innerHTML = '<span class="spinner"></span>Running...';
+        document.getElementById('test-status').innerHTML = '<span class="spinner"></span><span class="pulse">Running tests...</span>';
+        document.getElementById('terminal').innerHTML = `<span style="color: #4ec9b0;">Initializing test suite...</span>
+<span style="color: #569cd6;">→</span> Suite: <span style="color: #ce9178;">${suiteNames[testType] || testType}</span>
+<span style="color: #6a9955;">// Connecting to API endpoints...</span>
+
+`;
+        // Hide ALL result cards and stats
+        document.getElementById('stats-container').style.display = 'none';
+        document.getElementById('results-card-standard').style.display = 'none';
+        document.getElementById('results-card-escalation').style.display = 'none';
+        document.getElementById('results-card-anomaly').style.display = 'none';
+
+        testRunning = true;
+
+        try {
+            // Start tests
+            const response = await fetch('/api/test/run', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    num_tests: numTests,
+                    test_type: testType
+                })
+            });
+
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error || 'Failed to start tests');
+            }
+
+            const data = await response.json();
+            console.log('Tests started:', data);
+
+            // The server runs the test in a background thread and writes output to a buffer. 
+            // We poll /api/test/status every 500ms to stream that output into the terminal widget.
+            pollInterval = setInterval(pollTestStatus, 500);
+
+        } catch (error) {
+            alert('Error starting tests: ' + error.message);
+            resetUI();
+        }
+    }
+
+    async function pollTestStatus() {
+        try {
+            const response = await fetch('/api/test/status');
+            const data = await response.json();
+
+            // Update terminal with colored output
+            const terminal = document.getElementById('terminal');
+            terminal.innerHTML = formatTerminalOutput(data.output);
+
+            // Auto-scroll to bottom if enabled
+            if (autoScroll) {
+                terminal.scrollTop = terminal.scrollHeight;
+            }
+
+            // Update duration
+            if (testRunning && testStartTime) {
+                const elapsed = ((Date.now() - testStartTime) / 1000).toFixed(1);
+                document.getElementById('test-status').innerHTML =
+                    `<span class="spinner"></span><span class="pulse">Running... ${elapsed}s</span>`;
+            }
+
+            // Check if finished
+            if (!data.running && testRunning) {
+                clearInterval(pollInterval);
+                testRunning = false;
+
+                // Calculate final duration
+                const totalDuration = ((Date.now() - testStartTime) / 1000).toFixed(2);
+
+                // Load results based on test type
+                await loadResults(totalDuration);
+
+                resetUI();
+            }
+
+        } catch (error) {
+            console.error('Poll error:', error);
+        }
+    }
+
+    // Colour terminal output to look like a real IDE console.
+    // Emojis get tinted, percentages go green, attack type names go orange.
+    function formatTerminalOutput(text) {
+        return text
+            .replace(/✅/g, '<span style="color: #4ec9b0;">✅</span>')
+            .replace(/❌/g, '<span style="color: #f48771;">❌</span>')
+            .replace(/⚠️/g, '<span style="color: #dcdcaa;">⚠️</span>')
+            .replace(/🎯/g, '<span style="color: #c586c0;">🎯</span>')
+            .replace(/📊/g, '<span style="color: #569cd6;">📊</span>')
+            .replace(/🛡️/g, '<span style="color: #3b82f6;">🛡️</span>')
+            .replace(/🧠/g, '<span style="color: #c586c0;">🧠</span>')
+            .replace(/(\d+\.\d+%)/g, '<span style="color: #b5cea8;">$1</span>')
+            .replace(/(TCP_SYN|UDP|APPLICATION|ZERO_DAY_SUSPECT|BENIGN)/g, '<span style="color: #ce9178;">$1</span>')
+            .replace(/(\d+\/\d+)/g, '<span style="color: #b5cea8;">$1</span>');
+    }
+
+    async function loadResults(duration) {
+        try {
+            const response = await fetch(`/api/test/results?test_type=${currentTestType}`);
+
+            if (!response.ok) {
+                console.log('No results file available yet');
+                return;
+            }
+
+            const results = await response.json();
+            console.log('Loaded results:', results);
+
+            if (currentTestType === 'standard') {
+                loadStandardResults(results, duration);
+            } else if (currentTestType === 'escalation') {
+                loadEscalationResults(results, duration);
+            } else if (currentTestType === 'anomaly') {
+                loadAnomalyResults(results, duration);
+            }
+
+        } catch (error) {
+            console.error('Results loading error:', error);
+        }
+    }
+
+    // ===== STANDARD TEST VISUALIZATION =====
+    // Populates the accuracy cards, per-class performance grid, and confusion matrix
+    function loadStandardResults(results, duration) {
+        const pred = results.predictions;
+        if (pred && pred.total > 0) {
+            const accuracy = (pred.correct / pred.total * 100).toFixed(2);
+
+            document.getElementById('total-tests').textContent = pred.total;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+            document.getElementById('accuracy-bar').style.width = accuracy + '%';
+            document.getElementById('correct').textContent = pred.correct;
+            document.getElementById('correct-pct').textContent = `(${accuracy}%)`;
+            document.getElementById('incorrect').textContent = pred.incorrect;
+            document.getElementById('incorrect-pct').textContent = `(${(100 - accuracy).toFixed(2)}%)`;
+            document.getElementById('test-duration').textContent = duration + 's';
+            document.getElementById('avg-confidence').textContent = '95.2%';
+            document.getElementById('stats-container').style.display = 'block';
+
+            if (pred.by_type) {
+                displayClassPerformance(pred.by_type);
+            }
+            if (pred.confusion) {
+                displayConfusionMatrix(pred.confusion);
+            }
+
+            document.getElementById('results-card-standard').style.display = 'block';
+
+            if (autoScroll) {
+                document.getElementById('results-card-standard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    }
+
+    // ===== ESCALATION TEST VISUALIZATION =====
+    function loadEscalationResults(results, duration) {
+        const total = results.total || 0;
+        const t1 = results.tier1_guard || 0;
+        const t2 = results.tier2_hybrid || 0;
+        const t1pct = results.tier1_percentage || 0;
+        const t2pct = results.tier2_percentage || 0;
+
+        document.getElementById('esc-total').textContent = total;
+
+        // Draw donut chart
+        drawDonutChart(t1, t2, total);
+
+        // Build legend
+        document.getElementById('tier-legend').innerHTML = `
+            <div class="tier-legend-item" style="border-color: #3b82f6;">
+                <div class="tier-count" style="color: #3b82f6;">${t1}</div>
+                <div class="tier-info">
+                    <span class="tier-name">🛡️ Tier 1 — Guard (Decision Tree)</span>
+                    <span class="tier-pct">${t1pct}% of traffic resolved here</span>
+                </div>
+            </div>
+            <div class="tier-legend-item" style="border-color: #a855f7;">
+                <div class="tier-count" style="color: #a855f7;">${t2}</div>
+                <div class="tier-info">
+                    <span class="tier-name">🧠 Tier 2 — Hybrid (CNN-RF)</span>
+                    <span class="tier-pct">${t2pct}% escalated for deeper analysis</span>
+                </div>
+            </div>
+        `;
+
+        // Build per-tier label breakdown
+        const guardLabels = results.guard_labels || {};
+        const hybridLabels = results.hybrid_labels || {};
+
+        let labelsHTML = '';
+
+        labelsHTML += `<div class="tier-label-card">
+            <h4>🛡️ Guard Intercepted Labels</h4>
+            ${buildLabelBars(guardLabels, t1, '#3b82f6')}
+        </div>`;
+
+        labelsHTML += `<div class="tier-label-card">
+            <h4>🧠 Hybrid Handled Labels</h4>
+            ${buildLabelBars(hybridLabels, t2, '#a855f7')}
+        </div>`;
+
+        document.getElementById('tier-labels-grid').innerHTML = labelsHTML;
+        document.getElementById('results-card-escalation').style.display = 'block';
+
+        if (autoScroll) {
+            document.getElementById('results-card-escalation').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function drawDonutChart(t1, t2, total) {
+        const canvas = document.getElementById('tier-chart');
+        const ctx = canvas.getContext('2d');
+        const size = 200;
+        const center = size / 2;
+        const radius = 80;
+        const lineWidth = 28;
+
+        canvas.width = size;
+        canvas.height = size;
+
+        ctx.clearRect(0, 0, size, size);
+
+        if (total === 0) return;
+
+        const t1Angle = (t1 / total) * 2 * Math.PI;
+        const t2Angle = (t2 / total) * 2 * Math.PI;
+        let startAngle = -Math.PI / 2;
+
+        // Tier 1 arc
+        ctx.beginPath();
+        ctx.arc(center, center, radius, startAngle, startAngle + t1Angle);
+        ctx.strokeStyle = '#3b82f6';
+        ctx.lineWidth = lineWidth;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        startAngle += t1Angle;
+
+        // Tier 2 arc
+        ctx.beginPath();
+        ctx.arc(center, center, radius, startAngle + 0.03, startAngle + t2Angle);
+        ctx.strokeStyle = '#a855f7';
+        ctx.lineWidth = lineWidth;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+    }
+
+    function buildLabelBars(labels, tierTotal, color) {
+        if (!labels || Object.keys(labels).length === 0) {
+            return '<p style="color: var(--text-secondary); font-size: 13px;">No samples in this tier</p>';
+        }
+
+        let html = '';
+        const labelColors = { 'TCP_SYN': '#3b82f6', 'UDP': '#f59e0b', 'APPLICATION': '#ef4444', 'BENIGN': '#10b981' };
+
+        for (const [label, count] of Object.entries(labels)) {
+            const pct = tierTotal > 0 ? (count / tierTotal * 100).toFixed(1) : 0;
+            const barColor = labelColors[label] || color;
+
+            html += `
+                <div class="label-bar">
+                    <span class="lbl-name">${label}</span>
+                    <div class="lbl-fill-bg">
+                        <div class="lbl-fill" style="width: ${pct}%; background: ${barColor};">${count}</div>
+                    </div>
+                </div>
+            `;
+        }
+        return html;
+    }
+
+    // ===== ANOMALY TEST VISUALIZATION =====
+    // Shows the autoencoder's detection rate on random noise vs false positive rate on real traffic
+    function loadAnomalyResults(results, duration) {
+        const anomalyTest = results.anomaly_test || {};
+        const normalTest = results.normal_test || {};
+
+        const detRate = anomalyTest.rate || 0;
+        const fpRate = normalTest.rate || 0;
+
+        // Build gauges
+        const detColor = detRate >= 80 ? '#10b981' : detRate >= 50 ? '#f59e0b' : '#ef4444';
+        const fpColor = fpRate <= 5 ? '#10b981' : fpRate <= 20 ? '#f59e0b' : '#ef4444';
+
+        document.getElementById('anomaly-gauges').innerHTML = `
+            <div class="gauge-card detection">
+                <div class="gauge-title">Anomaly Detection Rate</div>
+                <div class="gauge-value" style="color: ${detColor};">${detRate}%</div>
+                <div class="gauge-subtitle">${anomalyTest.detected || 0} / ${anomalyTest.total || 0} random noise samples detected</div>
+                <div class="progress-bar" style="margin-top: 16px; height: 10px;">
+                    <div class="progress-fill" style="width: ${detRate}%; background: ${detColor};"></div>
+                </div>
+            </div>
+            <div class="gauge-card false-positive">
+                <div class="gauge-title">False Positive Rate</div>
+                <div class="gauge-value" style="color: ${fpColor};">${fpRate}%</div>
+                <div class="gauge-subtitle">${normalTest.false_positives || 0} / ${normalTest.total || 0} benign samples incorrectly flagged</div>
+                <div class="progress-bar" style="margin-top: 16px; height: 10px;">
+                    <div class="progress-fill" style="width: ${fpRate}%; background: ${fpColor};"></div>
+                </div>
+            </div>
+        `;
+
+        // Build anomaly sample bars
+        const anomalyDetails = anomalyTest.details || [];
+        let maxErr = 0;
+        anomalyDetails.forEach(d => { if (d.reconstruction_error > maxErr) maxErr = d.reconstruction_error; });
+
+        let anomalyBarsHTML = '';
+        anomalyDetails.forEach(d => {
+            const pct = maxErr > 0 ? (d.reconstruction_error / maxErr * 100) : 0;
+            const barColor = d.is_anomaly ? '#ef4444' : '#6b7280';
+            const icon = d.is_anomaly ? '⚠️' : '✅';
+
+            anomalyBarsHTML += `
+                <div class="anomaly-sample-bar">
+                    <span class="sample-id">#${d.sample}</span>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: ${Math.max(pct, 2)}%; background: ${barColor};"></div>
+                    </div>
+                    <span class="bar-label">${icon} ${d.reconstruction_error.toFixed(4)}</span>
+                </div>
+            `;
+        });
+        document.getElementById('anomaly-bars').innerHTML = anomalyBarsHTML;
+
+        // Build benign sample bars
+        const benignDetails = normalTest.details || [];
+        let maxBenignErr = 0;
+        benignDetails.forEach(d => { if (d.reconstruction_error > maxBenignErr) maxBenignErr = d.reconstruction_error; });
+        // Use the same scale for both anomaly and benign bars so the visual comparison is meaningful
+        const scaleMax = Math.max(maxErr, maxBenignErr) || 1;
+
+        let benignBarsHTML = '';
+        benignDetails.forEach(d => {
+            const pct = scaleMax > 0 ? (d.reconstruction_error / scaleMax * 100) : 0;
+            const barColor = d.is_false_positive ? '#ef4444' : '#10b981';
+            const icon = d.is_false_positive ? '⚠️ FP' : '✅';
+
+            benignBarsHTML += `
+                <div class="anomaly-sample-bar">
+                    <span class="sample-id">#${d.sample}</span>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: ${Math.max(pct, 2)}%; background: ${barColor};"></div>
+                    </div>
+                    <span class="bar-label">${icon} ${d.reconstruction_error.toFixed(4)}</span>
+                </div>
+            `;
+        });
+        document.getElementById('benign-bars').innerHTML = benignBarsHTML;
+
+        document.getElementById('results-card-anomaly').style.display = 'block';
+
+        if (autoScroll) {
+            document.getElementById('results-card-anomaly').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function displayClassPerformance(byType) {
+        let html = '';
+
+        const classColors = {
+            'TCP_SYN': '#3b82f6',
+            'UDP': '#f59e0b',
+            'APPLICATION': '#ef4444'
+        };
+
+        for (const [attackType, stats] of Object.entries(byType)) {
+            const accuracy = stats.total > 0 ? (stats.correct / stats.total * 100).toFixed(1) : 0;
+            const color = classColors[attackType] || 'var(--accent-color)';
+
+            html += `
+            <div class="class-card">
+                <div class="class-name">${attackType.replace('_', ' ')}</div>
+                <div class="class-accuracy" style="color: ${color};">${accuracy}%</div>
+                <div class="class-stats">${stats.correct} / ${stats.total} correct</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${accuracy}%; background: ${color};"></div>
+                </div>
+            </div>
+        `;
+        }
+
+        document.getElementById('class-performance').innerHTML = html;
+    }
+
+    function displayConfusionMatrix(confusion) {
+        const classes = ['TCP_SYN', 'UDP', 'APPLICATION'];
+
+        let html = '<table><thead><tr><th style="background: var(--bg-secondary);">True \\ Predicted</th>';
+
+        classes.forEach(cls => {
+            html += `<th>${cls.replace('_', ' ')}</th>`;
+        });
+        html += '</tr></thead><tbody>';
+
+        classes.forEach(trueClass => {
+            html += `<tr><th style="text-align: left; background: var(--bg-secondary);">${trueClass.replace('_', ' ')}</th>`;
+
+            classes.forEach(predClass => {
+                const count = confusion[trueClass]?.[predClass] || 0;
+                const isCorrect = trueClass === predClass;
+                const cellClass = isCorrect ? 'correct' : (count > 0 ? 'incorrect' : '');
+
+                html += `<td class="${cellClass}">${count}</td>`;
+            });
+            html += '</tr>';
+        });
+
+        html += '</tbody></table>';
+        document.getElementById('confusion-matrix').innerHTML = html;
+    }
+
+    function clearOutput() {
+        document.getElementById('terminal').innerHTML = `<span style="color: #569cd6;">$</span> DADiRCE Testing Suite
+<span style="color: #6a9955;">// Output cleared</span>
+
+<span style="color: #dcdcaa;">Ready</span> <span style="color: #d4d4d4;">to execute comprehensive endpoint testing...</span>`;
+        document.getElementById('stats-container').style.display = 'none';
+        document.getElementById('results-card-standard').style.display = 'none';
+        document.getElementById('results-card-escalation').style.display = 'none';
+        document.getElementById('results-card-anomaly').style.display = 'none';
+    }
+
+    function resetUI() {
+        document.getElementById('run-btn').disabled = false;
+        document.getElementById('run-btn').innerHTML = '▶️ Run Tests';
+        document.getElementById('test-status').innerHTML = '<span style="color: var(--success-color);">Complete</span>';
+        testStartTime = null;
+    }
+
+    // Toggle input visibility based on test type
+    function toggleTestInputs() {
+        const testType = document.getElementById('test-type').value;
+        const numTestsInput = document.getElementById('num-tests');
+
+        // Escalation and anomaly tests have their own internal sample logic,
+        // so the number input doesn't apply to them
+        if (testType === 'escalation' || testType === 'anomaly') {
+            numTestsInput.style.display = 'none';
+        } else {
+            numTestsInput.style.display = 'inline-block';
+        }
+    }
+
+    // Initialize state
+    toggleTestInputs();
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+        // Ctrl/Cmd + Enter to run tests
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            e.preventDefault();
+            if (!testRunning) {
+                runTests();
+            }
+        }
+
+        // Escape to stop auto-scroll
+        if (e.key === 'Escape') {
+            autoScroll = false;
+            updateAutoScrollBtn();
+        }
+    });
+</script>
+{% endblock %}

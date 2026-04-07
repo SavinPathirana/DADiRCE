@@ -1,0 +1,5 @@
+Model,PCA Accuracy (%),SelectKBest Accuracy (%),Improvement (%),Winner
+Random Forest,99.77,99.94,+0.18,SelectKBest
+Decision Tree,99.50,99.97,+0.47,SelectKBest
+SVM,99.44,99.53,+0.09,SelectKBest
+Gradient Boosting,99.81,99.96,+0.14,SelectKBest

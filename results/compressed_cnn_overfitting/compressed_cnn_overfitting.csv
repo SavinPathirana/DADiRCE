@@ -1,0 +1,4 @@
+Model,Train Acc (%),Val Acc (%),Test Acc (%),Train-Val Gap,Train-Test Gap,Status,Severity
+CNN Ultra-Light (Compressed),99.91,99.87,99.84,+0.04%,+0.06%,✅ NO OVERFITTING,NONE
+CNN Standard (Compressed),99.94,99.94,99.90,-0.01%,+0.04%,✅ NO OVERFITTING,NONE
+CNN Enhanced (Compressed),99.94,99.93,99.89,+0.01%,+0.05%,✅ NO OVERFITTING,NONE

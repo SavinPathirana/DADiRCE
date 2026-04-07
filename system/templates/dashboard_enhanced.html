@@ -1,0 +1,772 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - DADiRCE{% endblock %}
+
+{% block extra_css %}
+<style>
+    .welcome-card {
+        background: var(--bg-card);
+        border: 1px solid var(--accent-color);
+        border-image: linear-gradient(135deg, var(--accent-color), transparent) 1;
+        padding: 32px;
+        margin-bottom: 24px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+    }
+
+    .welcome-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100px;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.1));
+        transform: skewX(-20deg);
+    }
+
+    .welcome-card h2 {
+        margin-bottom: 8px;
+        font-family: var(--font-mono);
+        font-size: 24px;
+        color: var(--accent-color);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .welcome-card p {
+        color: var(--text-primary);
+        font-size: 14px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: var(--bg-card);
+        border: 2px solid var(--border-color);
+        border-image: linear-gradient(135deg, var(--accent-dim), transparent) 1;
+        padding: 24px;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        border-image: linear-gradient(135deg, var(--accent-color), var(--accent-color)) 1;
+        box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+        transform: translateY(-2px);
+    }
+
+    .stat-card.under-attack {
+        border-image: linear-gradient(135deg, var(--danger-color), transparent) 1 !important;
+        box-shadow: 0 0 20px rgba(255, 0, 85, 0.3) !important;
+        animation: pulse-danger 1s infinite alternate;
+    }
+
+    @keyframes pulse-danger {
+        from {
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+        }
+
+        to {
+            box-shadow: 0 0 25px rgba(255, 0, 85, 0.6);
+        }
+    }
+
+    .stat-card.anomaly-detected {
+        border-image: linear-gradient(135deg, #bf00ff, transparent) 1 !important;
+        box-shadow: 0 0 20px rgba(191, 0, 255, 0.3) !important;
+        animation: pulse-anomaly 1s infinite alternate;
+    }
+
+    @keyframes pulse-anomaly {
+        from {
+            box-shadow: 0 0 10px rgba(191, 0, 255, 0.2);
+        }
+
+        to {
+            box-shadow: 0 0 25px rgba(191, 0, 255, 0.6);
+        }
+    }
+
+    .stat-card h3 {
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+        font-family: var(--font-mono);
+    }
+
+    .stat-value {
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--text-primary);
+        font-family: var(--font-mono);
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-change {
+        font-size: 12px;
+        margin-top: 8px;
+        font-family: var(--font-mono);
+    }
+
+    .stat-change.positive {
+        color: var(--success-color);
+    }
+
+    .stat-change.negative {
+        color: var(--danger-color);
+    }
+
+    .status-operational {
+        color: var(--success-color);
+        text-shadow: 0 0 10px rgba(0, 255, 157, 0.4);
+    }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+
+    .timeline {
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 8px;
+    }
+
+    .timeline-item {
+        padding: 12px;
+        border-left: 2px solid var(--border-color);
+        margin-bottom: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        transition: all 0.2s;
+    }
+
+    .timeline-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-left-color: var(--accent-color);
+        box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+    }
+
+    .timeline-time {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+        font-family: var(--font-mono);
+    }
+
+    .timeline-content {
+        font-size: 13px;
+        color: var(--text-primary);
+    }
+
+    .timeline-type {
+        display: inline-block;
+        padding: 2px 8px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-right: 8px;
+        font-family: var(--font-mono);
+    }
+
+    .type-tcp {
+        color: #4facfe;
+        border: 1px solid #4facfe;
+    }
+
+    .type-udp {
+        color: #ffbd00;
+        border: 1px solid #ffbd00;
+    }
+
+    .type-app {
+        color: #ff0055;
+        border: 1px solid #ff0055;
+    }
+
+    .metric-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-color);
+        font-family: var(--font-mono);
+        font-size: 12px;
+    }
+
+    .metric-row:last-child {
+        border-bottom: none;
+    }
+
+    .metric-label {
+        color: var(--text-secondary);
+        text-transform: uppercase;
+    }
+
+    .metric-value {
+        font-weight: 700;
+        color: var(--accent-color);
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 2px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        font-family: var(--font-mono);
+        border: 1px solid transparent;
+    }
+
+    .badge-success {
+        color: var(--success-color);
+        border-color: var(--success-color);
+        background: rgba(0, 255, 157, 0.1);
+    }
+
+    .badge-warning {
+        color: var(--warning-color);
+        border-color: var(--warning-color);
+        background: rgba(255, 189, 0, 0.1);
+    }
+
+    .badge-danger {
+        color: var(--danger-color);
+        border-color: var(--danger-color);
+        background: rgba(255, 0, 85, 0.1);
+    }
+
+    .loading {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--border-color);
+        border-top-color: var(--accent-color);
+        animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .content-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="welcome-card">
+        <h2>Welcome back, {{ username }}!</h2>
+        <p>Your DDoS detection system is operational and protecting your network in real-time.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Active Sessions</h3>
+            <div class="stat-value" id="active-sessions">
+                <span class="loading"></span>
+            </div>
+            <div class="stat-change">Logged in users</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Detection Accuracy</h3>
+            <div class="stat-value">99.83%</div>
+            <div class="stat-change positive">▲ Best in class</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Avg Inference Time</h3>
+            <div class="stat-value" id="inference-time">~1.5ms</div>
+            <div class="stat-change positive">Real-time capable</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Attacks Today</h3>
+            <div class="stat-value" id="attacks-today">0</div>
+            <div class="stat-change" id="attacks-change">Loading...</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Zero-Day Suspects</h3>
+            <div class="stat-value" id="zero-day-count"
+                style="color: #ff00ff; text-shadow: 0 0 10px rgba(255, 0, 255, 0.4);">0</div>
+            <div class="stat-change">⚠️ Anomalies Detected</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Alerts</h3>
+            <div class="stat-value" id="total-alerts">0</div>
+            <div class="stat-change">All time</div>
+        </div>
+
+        <div class="stat-card" style="grid-column: span 2;">
+            <h3>System Status</h3>
+            <div class="stat-value status-operational" id="system-status">● Operational</div>
+            <div class="stat-change positive">All systems nominal</div>
+        </div>
+
+        <!-- System Health Widget (Refactored 3-Column) -->
+        <div class="stat-card"
+            style="grid-column: 1 / -1; background: transparent; border: none; padding: 0; box-shadow: none;">
+            <h3 style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                Device Health
+                <span class="badge badge-success" style="font-size: 10px;">VPS Optimized</span>
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+
+                <!-- 1. System Usage -->
+                <div class="stat-card" style="margin-bottom: 0; padding: 16px;">
+                    <h4
+                        style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; font-family: var(--font-mono);">
+                        SYSTEM LOAD</h4>
+                    <div class="metric-row" style="border: none; margin-bottom: 4px; padding: 0;">
+                        <span class="metric-label">CPU</span>
+                        <span class="metric-value" id="sys-cpu" style="font-size: 16px;">0%</span>
+                    </div>
+                    <div class="metric-row" style="border: none; padding: 0;">
+                        <span class="metric-label">RAM</span>
+                        <span class="metric-value" id="sys-ram" style="font-size: 16px;">0%</span>
+                    </div>
+                </div>
+
+                <!-- 2. Hybrid CNN-RF Usage -->
+                <div class="stat-card" style="margin-bottom: 0; border: 2px solid var(--accent-color); padding: 16px;">
+                    <h4
+                        style="font-size: 12px; color: var(--accent-color); margin-bottom: 10px; font-family: var(--font-mono);">
+                        HYBRID CNN-RF (App + Model)</h4>
+                    <div class="metric-row" style="border: none; margin-bottom: 4px; padding: 0;">
+                        <span class="metric-label">CPU</span>
+                        <span class="metric-value" id="proc-cpu"
+                            style="color: var(--accent-color); font-size: 16px;">0%</span>
+                    </div>
+                    <div class="metric-row" style="border: none; padding: 0;">
+                        <span class="metric-label">RAM</span>
+                        <span class="metric-value" id="proc-ram" style="color: var(--accent-color); font-size: 16px;">0
+                            MB</span>
+                    </div>
+                    <div style="font-size: 9px; color: var(--text-muted); margin-top: 6px; text-align: center;">
+                        *Includes Process Overhead</div>
+                </div>
+
+                <!-- 3. Status -->
+                <div class="stat-card" style="margin-bottom: 0; padding: 16px;">
+                    <h4
+                        style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; font-family: var(--font-mono);">
+                        STATUS</h4>
+                    <div
+                        style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 8px;">
+                        <span id="model-status"
+                            style="font-size: 16px; font-weight: bold; font-family: var(--font-mono);">⚫ Idle</span>
+                        <div id="guard-status"
+                            style="font-size: 10px; color: var(--success-color); display: flex; align-items: center; gap: 4px; opacity: 0.8;">
+                            🛡️ Guard: Active
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="content-grid">
+        <div class="card">
+            <div class="card-header">
+                <h2>Recent Attack Detections</h2>
+                <span id="live-indicator" style="color: var(--success-color);">● Live</span>
+            </div>
+            <div class="card-body">
+                <div class="timeline" id="attack-timeline">
+                    <div class="empty-state">
+                        <p>Monitoring for attacks...</p>
+                        <p style="font-size: 13px; margin-top: 8px;">No attacks detected yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header">
+                    <h2>Performance Metrics</h2>
+                </div>
+                <div class="card-body">
+                    <div class="metric-row">
+                        <span class="metric-label">Models</span>
+                        <span class="metric-value">Guard + Hybrid CNN-RF + Autoencoder</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Architecture</span>
+                        <span class="metric-value">Deep Learning + Ensemble</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Features</span>
+                        <span class="metric-value">29 (Deep Extracted)</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Accuracy</span>
+                        <span class="metric-value">99.83%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">F1-Score</span>
+                        <span class="metric-value">99.83%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Attack Distribution</h2>
+                </div>
+                <div class="card-body" id="attack-distribution">
+                    <div class="metric-row">
+                        <span class="metric-label">Zero-Day Susp.</span>
+                        <span class="badge"
+                            style="color: #ff00ff; border-color: #ff00ff; background: rgba(255,0,255,0.1);"
+                            id="dist-zero-day">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">TCP SYN</span>
+                        <span class="badge badge-success">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">UDP</span>
+                        <span class="badge badge-warning">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">HTTP/Application</span>
+                        <span class="badge badge-danger">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Detailed Zero-Day Section (Full Width Bottom) -->
+        <div class="card"
+            style="grid-column: 1 / -1; margin-top: 0; border: 1px solid #ff00ff; box-shadow: 0 0 15px rgba(255, 0, 255, 0.1);">
+            <div class="card-header" style="background: rgba(255, 0, 255, 0.05);">
+                <h2 style="color: #ff00ff; display: flex; align-items: center; gap: 10px;">
+                    ⚠️ Zero-Day Anomaly Analysis
+                    <span class="badge"
+                        style="background: #ff00ff; color: white; font-size: 12px; margin-left: auto;">Tier 3
+                        Active</span>
+                </h2>
+            </div>
+            <div class="card-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;">
+
+                    <!-- Stat 1: Total Anomalies -->
+                    <div style="text-align: center;">
+                        <div style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Total
+                            Flagged
+                        </div>
+                        <div id="zd-total" style="font-size: 32px; font-weight: bold; color: #ff00ff;">0</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">Suspected Zero-Day Attacks</div>
+                    </div>
+
+                    <!-- Stat 2: Avg Reconstruction Error -->
+                    <div style="text-align: center; border-left: 1px solid var(--border-color);">
+                        <div style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Avg
+                            Reconstruction Error</div>
+                        <div id="zd-error" style="font-size: 32px; font-weight: bold; color: var(--text-primary);">
+                            0.0000</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">Threshold: 0.43141713</div>
+                    </div>
+
+                    <!-- Stat 3: Last Detection -->
+                    <div style="text-align: center; border-left: 1px solid var(--border-color);">
+                        <div style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Last
+                            Detection
+                        </div>
+                        <div id="zd-last"
+                            style="font-size: 18px; font-weight: bold; color: var(--text-primary); margin-top: 8px;">
+                            None</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Timestamp</div>
+                    </div>
+
+                </div>
+
+                <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                    <div style="font-size: 12px; font-weight: bold; color: var(--text-secondary); margin-bottom: 12px;">
+                        RECENT
+                        DETAILED LOGS</div>
+                    <div id="zd-logs"
+                        style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); max-height: 150px; overflow-y: auto;">
+                        <div style="padding: 8px; background: rgba(0,0,0,0.2); border-radius: 4px;">Waiting for anomaly
+                            data...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Real-time data refresh
+    let lastAlertCount = -1;
+    let lastZeroDayCount = -1;
+    let attackTimeout = null;
+    let anomalyTimeout = null;
+
+    async function updateDashboard() {
+        try {
+            // Fetch system status
+            const statusResponse = await fetch('/api/status');
+            const statusData = await statusResponse.json();
+
+            document.getElementById('active-sessions').textContent = statusData.active_sessions;
+
+            // Fetch System Health (New)
+            try {
+                const healthResponse = await fetch('/api/system/health');
+                const health = await healthResponse.json();
+
+                if (health.cpu) {
+                    document.getElementById('sys-cpu').textContent = health.cpu.system + "%";
+                    document.getElementById('proc-cpu').textContent = health.cpu.process + "%";
+                    document.getElementById('sys-ram').textContent = health.ram.system_percent + "%";
+                    document.getElementById('proc-ram').textContent = health.ram.process_mb + " MB";
+
+                    const statusEl = document.getElementById('model-status');
+                    if (health.model_active) {
+                        statusEl.innerHTML = '🟢 Active';
+                        statusEl.style.color = 'var(--success-color)';
+                        // Optional: Add glow effect for activity
+                        statusEl.style.textShadow = '0 0 5px var(--success-color)';
+                    } else {
+                        statusEl.innerHTML = '⚫ Idle';
+                        statusEl.style.color = 'var(--text-muted)';
+                        statusEl.style.textShadow = 'none';
+                    }
+                }
+            } catch (e) {
+                console.error("Health fetch error", e);
+            }
+
+            // Fetch alert stats
+            const alertStatsResponse = await fetch('/api/alerts/stats');
+            const alertStats = await alertStatsResponse.json();
+
+            document.getElementById('total-alerts').textContent = alertStats.total_alerts;
+            document.getElementById('attacks-today').textContent = alertStats.alerts_today;
+
+            // Track zero-day count for anomaly visual trigger
+            const zeroDayCount = (alertStats.alerts_by_type && alertStats.alerts_by_type.ZERO_DAY_SUSPECT) || 0;
+            const zeroDayChange = lastZeroDayCount !== -1 ? zeroDayCount - lastZeroDayCount : 0;
+
+            // Update change indicator
+            const change = lastAlertCount !== -1 ? alertStats.total_alerts - lastAlertCount : 0;
+            const changeEl = document.getElementById('attacks-change');
+
+            if (zeroDayChange > 0) {
+                // --- ZERO-DAY ANOMALY VISUALS (takes priority) ---
+                changeEl.textContent = `⚠️ +${zeroDayChange} ZERO-DAY`;
+                changeEl.className = 'stat-change negative';
+
+                document.body.classList.remove('under-attack');
+                document.body.classList.add('anomaly-detected');
+
+                const statusEl = document.getElementById('model-status');
+                statusEl.innerHTML = '🟣 ZERO-DAY DETECTED 🟣';
+                statusEl.style.color = '#bf00ff';
+                statusEl.style.textShadow = '0 0 15px #bf00ff';
+
+                // Clear anomaly visuals after 8 seconds of no new anomalies
+                clearTimeout(anomalyTimeout);
+                clearTimeout(attackTimeout);
+                anomalyTimeout = setTimeout(() => {
+                    document.body.classList.remove('anomaly-detected');
+
+                    const statusEl = document.getElementById('model-status');
+                    statusEl.innerHTML = '⚫ Idle';
+                    statusEl.style.color = 'var(--text-muted)';
+                    statusEl.style.textShadow = 'none';
+                }, 8000);
+
+            } else if (change > 0) {
+                changeEl.textContent = `▲ +${change} new`;
+                changeEl.className = 'stat-change positive';
+
+                // --- ATTACK VISUALS TRIGGER (only if no active anomaly) ---
+                if (!document.body.classList.contains('anomaly-detected')) {
+                    document.body.classList.add('under-attack');
+
+                    const statusEl = document.getElementById('model-status');
+                    statusEl.innerHTML = '🔴 DETECTING ATTACK 🔴';
+                    statusEl.style.color = 'var(--danger-color)';
+                    statusEl.style.textShadow = '0 0 15px var(--danger-color)';
+                }
+
+                // Clear visuals after 6 seconds of no new attacks
+                clearTimeout(attackTimeout);
+                attackTimeout = setTimeout(() => {
+                    document.body.classList.remove('under-attack');
+
+                    // Only reset status if anomaly isn't also active
+                    if (!document.body.classList.contains('anomaly-detected')) {
+                        const statusEl = document.getElementById('model-status');
+                        statusEl.innerHTML = '⚫ Idle';
+                        statusEl.style.color = 'var(--text-muted)';
+                        statusEl.style.textShadow = 'none';
+                    }
+                }, 6000);
+
+            } else {
+                if (lastAlertCount !== -1) {
+                    changeEl.textContent = 'No new attacks';
+                    changeEl.className = 'stat-change';
+                }
+            }
+            lastAlertCount = alertStats.total_alerts;
+            lastZeroDayCount = zeroDayCount;
+
+            // Update Zero-Day Analysis Section
+            document.getElementById('zd-total').textContent = zeroDayCount;
+
+            // Update attack distribution
+            updateAttackDistribution(alertStats.alerts_by_type || {});
+
+            // Fetch recent alerts for timeline AND Detailed Logs
+            const alertsResponse = await fetch('/api/alerts/recent?limit=10');
+            const alertsData = await alertsResponse.json();
+
+            updateTimeline(alertsData.alerts);
+            updateZeroDayLogs(alertsData.alerts);
+
+            // Update the "Last Detection" timestamp from the most recent zero-day alert
+            if (zeroDayChange > 0 && alertsData.alerts) {
+                const latestZd = alertsData.alerts.find(a => a.attack_type === 'ZERO_DAY_SUSPECT');
+                if (latestZd && latestZd.timestamp) {
+                    const t = latestZd.timestamp.split('T')[1]?.substring(0, 8) || '';
+                    document.getElementById('zd-last').textContent = t;
+                }
+            }
+
+        } catch (error) {
+            console.error('Dashboard update error:', error);
+        }
+    }
+
+    function updateZeroDayLogs(alerts) {
+        const logsContainer = document.getElementById('zd-logs');
+        const zdAlerts = alerts.filter(a => a.attack_type === 'ZERO_DAY_SUSPECT');
+
+        if (zdAlerts.length === 0) {
+            logsContainer.innerHTML = '<div style="padding: 8px; background: rgba(0,0,0,0.2); border-radius: 4px;">No anomalies detected yet</div>';
+            return;
+        }
+
+        let html = '';
+        let totalError = 0;
+        let errorCount = 0;
+
+        zdAlerts.forEach(alert => {
+            const errorVal = alert.reconstruction_error ? parseFloat(alert.reconstruction_error).toFixed(4) : 'N/A';
+            if (alert.reconstruction_error) {
+                totalError += parseFloat(alert.reconstruction_error);
+                errorCount++;
+            }
+            const time = alert.timestamp ? alert.timestamp.split('T')[1]?.substring(0, 8) || '' : '';
+            html += `
+                <div style="padding: 6px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between;">
+                    <span><span style="color: #ff00ff;">[ANOMALY]</span> ${alert.source_ip} <span style="color: #555; font-size: 10px;">${time}</span></span>
+                    <span style="color: var(--text-muted);">Error: ${errorVal} | Conf: ${(alert.confidence * 100).toFixed(1)}%</span>
+                </div>
+             `;
+        });
+        logsContainer.innerHTML = html;
+
+        // Update avg error only from real data
+        if (errorCount > 0) {
+            document.getElementById('zd-error').textContent = (totalError / errorCount).toFixed(4);
+        }
+    }
+
+    function updateAttackDistribution(byType) {
+        const html = `
+            <div class="metric-row">
+                <span class="metric-label">Zero-Day Susp.</span>
+                <span class="badge" style="color: #ff00ff; border-color: #ff00ff; background: rgba(255,0,255,0.1);">${byType.ZERO_DAY_SUSPECT || 0}</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">TCP SYN</span>
+                <span class="badge badge-success">${byType.TCP_SYN || 0}</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">UDP</span>
+                <span class="badge badge-warning">${byType.UDP || 0}</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">HTTP/Application</span>
+                <span class="badge badge-danger">${byType.APPLICATION || 0}</span>
+            </div>
+        `;
+        document.getElementById('attack-distribution').innerHTML = html;
+    }
+
+    function updateTimeline(alerts) {
+        const timeline = document.getElementById('attack-timeline');
+
+        if (!alerts || alerts.length === 0) {
+            timeline.innerHTML = `
+                <div class="empty-state">
+                    <p>Monitoring for attacks...</p>
+                    <p style="font-size: 13px; margin-top: 8px;">No attacks detected yet</p>
+                </div>
+            `;
+            return;
+        }
+
+        const html = alerts.map(alert => {
+            const time = alert.timestamp.split('T')[1]?.substring(0, 8) || '00:00:00';
+            const typeClass = 'type-' + alert.attack_type.toLowerCase().replace('_', '-');
+
+            return `
+                <div class="timeline-item ${alert.severity}">
+                    <div class="timeline-time">${time}</div>
+                    <div class="timeline-content">
+                        <span class="timeline-type ${typeClass}">${alert.attack_type}</span>
+                        <strong>${alert.source_ip}</strong>
+                        → Port ${alert.destination_port || 'unknown'}
+                        <span style="float: right; color: var(--success-color); font-weight: 600;">
+                            ${(alert.confidence * 100).toFixed(1)}%
+                        </span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        timeline.innerHTML = html;
+    }
+
+    // Blink live indicator
+    setInterval(() => {
+        const indicator = document.getElementById('live-indicator');
+        indicator.style.opacity = indicator.style.opacity === '0.5' ? '1' : '0.5';
+    }, 1000);
+
+    // Update dashboard every 1 second
+    updateDashboard();
+    setInterval(updateDashboard, 1000);
+</script>
+{% endblock %}

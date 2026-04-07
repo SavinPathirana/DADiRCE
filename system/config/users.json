@@ -1,0 +1,74 @@
+{
+  "admin": {
+    "password_hash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "role": "admin",
+    "email": "dadirceadmin@gmail.com",
+    "created_at": "2026-01-13T00:18:56.660671",
+    "last_login": "2026-03-29T22:42:49.309707",
+    "phone": "",
+    "webhook_url": ""
+  },
+  "analyst1": {
+    "password_hash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "role": "analyst",
+    "email": "dadirceanalyst1@gmail.com",
+    "created_at": "2026-01-13T00:18:56.697164",
+    "last_login": "2026-03-08T00:32:17.934679",
+    "password_changed_at": "2026-01-13T00:18:56.749192",
+    "phone": "",
+    "webhook_url": ""
+  },
+  "savin": {
+    "password_hash": "f542cb922c796e98bc6e7b43caf54b5f120f6fe2a0ebc5852d294049268f8563",
+    "role": "admin",
+    "email": "savinpathirana@gmail.com",
+    "created_at": "2026-03-08T00:52:30.211131",
+    "last_login": "2026-03-08T00:52:48.245709",
+    "phone": "",
+    "webhook_url": ""
+  },
+  "sam": {
+    "password_hash": "fca6207ae2f0cf3cda5d779274d27f6d2f5dee4fadef962463c51b5ae1c7e7b4",
+    "role": "analyst",
+    "email": "",
+    "created_at": "2026-03-10T09:19:39.037472",
+    "last_login": "2026-03-10T09:20:04.100383"
+  },
+  "sanjula": {
+    "password_hash": "d8ea696d943e29ed58b0e7701843911b223a8ecb3ef116cf72897def0ea50090",
+    "role": "analyst",
+    "email": "",
+    "created_at": "2026-03-17T03:47:41.810441",
+    "last_login": "2026-03-17T07:58:55.676414"
+  },
+  "devindi": {
+    "password_hash": "0dbc8538bbf53e8da19cd01b649f66f379cc7520bcb0ccf3d413b9330f554ac9",
+    "role": "analyst",
+    "email": "",
+    "created_at": "2026-03-18T12:20:08.208494",
+    "last_login": "2026-03-18T12:30:47.897770"
+  },
+  "tharanga": {
+    "password_hash": "42f066cc01ca1374880527a481686d9c1de0f4d6d6fb62e4d3e057627f37fb6f",
+    "role": "analyst",
+    "email": "",
+    "created_at": "2026-03-25T06:40:37.558115",
+    "last_login": "2026-03-28T09:21:13.815936"
+  },
+  "dushan": {
+    "password_hash": "eef5332cfba89da348497fea702a401759794dea35b4fb1ec159cc32777076b9",
+    "role": "analyst",
+    "email": "",
+    "created_at": "2026-03-29T03:45:21.863661",
+    "last_login": "2026-03-29T03:47:19.702580",
+    "phone": "",
+    "webhook_url": ""
+  },
+  "adam": {
+    "password_hash": "8bd7fc570dd3fd5e48991d6626d43c4c2f7a250aaeba5153798ec818156e43fa",
+    "role": "analyst",
+    "email": "",
+    "created_at": "2026-03-29T22:44:23.937617",
+    "last_login": "2026-03-29T22:45:11.116384"
+  }
+}

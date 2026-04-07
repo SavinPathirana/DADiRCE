@@ -1,0 +1,10 @@
+Model,Attack Type,Precision (%),Recall (%),F1-Score (%),Support
+Decision Tree,APPLICATION,99.97,99.97,99.97,3000
+Decision Tree,TCP_SYN,100.00,99.97,99.98,3000
+Decision Tree,UDP,99.93,99.97,99.95,3000
+Gradient Boosting,APPLICATION,99.93,99.97,99.95,3000
+Gradient Boosting,TCP_SYN,100.00,99.93,99.97,3000
+Gradient Boosting,UDP,99.93,99.97,99.95,3000
+Random Forest,APPLICATION,99.93,99.93,99.93,3000
+Random Forest,TCP_SYN,100.00,99.93,99.97,3000
+Random Forest,UDP,99.90,99.97,99.93,3000

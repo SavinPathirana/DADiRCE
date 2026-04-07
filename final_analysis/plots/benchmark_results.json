@@ -1,0 +1,32 @@
+{
+  "optimization": "model(x, training=False) instead of model.predict()",
+  "pure_cnn": {
+    "accuracy": 99.8,
+    "latency_ms": 16.22,
+    "memory_kb": 37.8,
+    "model_size_kb": 1461.1
+  },
+  "hybrid": {
+    "accuracy": 99.83,
+    "latency_ms": 46.47,
+    "memory_kb": 140.2,
+    "model_size_kb": 2065.4
+  },
+  "full_dadirce": {
+    "accuracy": 99.83,
+    "latency_ms": 31.95,
+    "memory_kb": 151.8,
+    "model_size_kb": 2070.2,
+    "guard_filter_rate": 33.4
+  },
+  "guard_only": {
+    "latency_ms": 0.06,
+    "memory_kb": 1.9,
+    "model_size_kb": 4.8
+  },
+  "autoencoder": {
+    "latency_ms": 3.73,
+    "memory_kb": 25.2,
+    "model_size_kb": 46.8
+  }
+}

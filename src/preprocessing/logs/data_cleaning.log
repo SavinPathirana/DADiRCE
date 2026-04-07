@@ -1,0 +1,39 @@
+2025-12-02 20:39:00.577 | INFO     | __main__:<module>:273 - Loading sample dataset...
+2025-12-02 20:39:00.577 | ERROR    | __main__:<module>:302 - Error: [Errno 2] No such file or directory: 'data/processed/sample_dataset.csv'
+2025-12-02 20:41:42.709 | INFO     | __main__:<module>:273 - Loading sample dataset...
+2025-12-02 20:41:42.709 | ERROR    | __main__:<module>:302 - Error: [Errno 2] No such file or directory: 'data/processed/sample_dataset.csv'
+2025-12-02 20:41:49.962 | INFO     | __main__:<module>:273 - Loading sample dataset...
+2025-12-02 20:41:49.964 | ERROR    | __main__:<module>:302 - Error: [Errno 2] No such file or directory: '../../data/processed/sample_dataset.csv'
+2025-12-02 20:43:56.832 | INFO     | __main__:<module>:273 - Loading sample dataset...
+2025-12-02 20:43:57.556 | INFO     | __main__:<module>:275 - Loaded 60,000 samples with 90 columns
+2025-12-02 20:43:57.556 | INFO     | __main__:fit:27 - Analyzing dataset for cleaning...
+2025-12-02 20:43:57.591 | INFO     | __main__:_analyze_missing:47 - Columns with missing values: 1
+2025-12-02 20:43:57.591 | INFO     | __main__:_analyze_missing:49 -   Flow Bytes/s: 1.44%
+2025-12-02 20:43:57.620 | INFO     | __main__:_analyze_infinite:61 - Columns with infinite values: 2
+2025-12-02 20:43:57.841 | INFO     | __main__:_analyze_duplicates:66 - Duplicate rows found: 0
+2025-12-02 20:43:57.841 | INFO     | __main__:transform:70 - Starting data cleaning...
+2025-12-02 20:43:58.073 | INFO     | __main__:_remove_duplicates:103 - Removed 0 duplicate rows
+2025-12-02 20:43:58.085 | INFO     | __main__:_handle_infinite:121 - Replaced 3,640 infinite values with NaN
+2025-12-02 20:43:58.093 | INFO     | __main__:_handle_missing:154 - Filled Flow Bytes/s with mean (2,251 values)
+2025-12-02 20:43:58.105 | INFO     | __main__:_handle_missing:154 - Filled  Flow Packets/s with mean (2,251 values)
+2025-12-02 20:43:58.272 | INFO     | __main__:_remove_constant_columns:171 - Removed 12 constant columns
+2025-12-02 20:43:58.456 | INFO     | __main__:_handle_outliers:211 - Clipped 16,345 outlier values
+2025-12-02 20:43:58.456 | INFO     | __main__:transform:91 - Data cleaning complete!
+2025-12-02 20:43:58.477 | ERROR    | __main__:<module>:302 - Error: Cannot save file into a non-existent directory: 'data\processed'
+2025-12-02 20:46:31.415 | INFO     | __main__:<module>:273 - Loading sample dataset...
+2025-12-02 20:46:32.067 | INFO     | __main__:<module>:275 - Loaded 60,000 samples with 90 columns
+2025-12-02 20:46:32.067 | INFO     | __main__:fit:27 - Analyzing dataset for cleaning...
+2025-12-02 20:46:32.104 | INFO     | __main__:_analyze_missing:47 - Columns with missing values: 1
+2025-12-02 20:46:32.104 | INFO     | __main__:_analyze_missing:49 -   Flow Bytes/s: 1.44%
+2025-12-02 20:46:32.119 | INFO     | __main__:_analyze_infinite:61 - Columns with infinite values: 2
+2025-12-02 20:46:32.329 | INFO     | __main__:_analyze_duplicates:66 - Duplicate rows found: 0
+2025-12-02 20:46:32.329 | INFO     | __main__:transform:70 - Starting data cleaning...
+2025-12-02 20:46:32.577 | INFO     | __main__:_remove_duplicates:103 - Removed 0 duplicate rows
+2025-12-02 20:46:32.595 | INFO     | __main__:_handle_infinite:121 - Replaced 3,640 infinite values with NaN
+2025-12-02 20:46:32.610 | INFO     | __main__:_handle_missing:154 - Filled Flow Bytes/s with mean (2,251 values)
+2025-12-02 20:46:32.614 | INFO     | __main__:_handle_missing:154 - Filled  Flow Packets/s with mean (2,251 values)
+2025-12-02 20:46:32.781 | INFO     | __main__:_remove_constant_columns:171 - Removed 12 constant columns
+2025-12-02 20:46:32.984 | INFO     | __main__:_handle_outliers:211 - Clipped 16,345 outlier values
+2025-12-02 20:46:32.984 | INFO     | __main__:transform:91 - Data cleaning complete!
+2025-12-02 20:46:35.982 | INFO     | __main__:<module>:286 - Cleaned dataset saved to C:\Users\savin\OneDrive\Documents\FYP\DADiRCE\data\processed\cleaned_dataset.csv
+2025-12-02 20:46:35.982 | INFO     | __main__:save_report:253 - Cleaning report saved to results\reports\cleaning_report.json

@@ -1,0 +1,44 @@
+{
+  "email": {
+    "enabled": false,
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "sender_email": "alerts@dadirce.local",
+    "sender_password": "",
+    "recipients": [
+      "admin@dadirce.local"
+    ],
+    "use_tls": true
+  },
+  "dashboard": {
+    "enabled": true,
+    "max_alerts": 100
+  },
+  "webhook": {
+    "enabled": false,
+    "urls": [
+      "https://hooks.example.com/dadirce"
+    ],
+    "timeout": 5
+  },
+  "sms": {
+    "enabled": false,
+    "provider": "twilio",
+    "account_sid": "",
+    "auth_token": "",
+    "from_number": "",
+    "to_numbers": []
+  },
+  "alert_rules": {
+    "rate_limit": {
+      "enabled": true,
+      "max_alerts_per_minute": 10,
+      "cooldown_seconds": 60
+    },
+    "severity_thresholds": {
+      "high": 0.95,
+      "medium": 0.85,
+      "low": 0.7
+    }
+  }
+}

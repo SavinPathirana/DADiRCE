@@ -1,0 +1,9 @@
+Model,Type,Accuracy (%),Precision (%),Recall (%),F1-Score (%),Inference (ms),Throughput (samples/s)
+Decision Tree,Traditional ML,99.97,99.97,99.97,99.97,0.0000,0
+Random Forest,Traditional ML,99.94,99.94,99.94,99.94,0.3206,3119
+Cnn Standard,Deep Learning,99.89,99.89,99.89,99.89,0.9070,1102
+Cnn Enhanced,Deep Learning,99.89,99.89,99.89,99.89,1.0547,948
+Cnn Ultra Light,Deep Learning,99.81,99.81,99.81,99.81,0.9950,1005
+K-Nearest Neighbors,Traditional ML,99.78,99.78,99.78,99.78,0.5528,1809
+Svm,Traditional ML,99.53,99.53,99.53,99.53,0.2186,4574
+Naive Bayes,Traditional ML,90.82,92.45,90.82,90.68,0.0451,22149

@@ -1,0 +1,554 @@
+{
+  "decision_tree": {
+    "model_type": "Traditional ML",
+    "accuracy": 0.9996666666666667,
+    "precision": 0.9996667407160577,
+    "recall": 0.9996666666666667,
+    "f1_score": 0.9996666851790129,
+    "inference_time_ms": 0.0,
+    "memory_usage_mb": 0,
+    "throughput_per_sec": 0,
+    "per_class": {
+      "APPLICATION": {
+        "precision": 0.9996666666666667,
+        "recall": 0.9996666666666667,
+        "f1_score": 0.9996666666666667,
+        "support": 3000.0
+      },
+      "TCP_SYN": {
+        "precision": 1.0,
+        "recall": 0.9996666666666667,
+        "f1_score": 0.9998333055509252,
+        "support": 3000.0
+      },
+      "UDP": {
+        "precision": 0.9993335554815062,
+        "recall": 0.9996666666666667,
+        "f1_score": 0.9995000833194467,
+        "support": 3000.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2999,
+        0,
+        1
+      ],
+      [
+        0,
+        2999,
+        1
+      ],
+      [
+        1,
+        0,
+        2999
+      ]
+    ],
+    "robustness": {
+      "zero_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "max_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "negative_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "mixed_extremes": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      }
+    }
+  },
+  "random_forest": {
+    "model_type": "Traditional ML",
+    "accuracy": 0.9994444444444445,
+    "precision": 0.9994446665186172,
+    "recall": 0.9994444444444445,
+    "f1_score": 0.9994444814444486,
+    "inference_time_ms": 0.32062768936157227,
+    "memory_usage_mb": 0.3203125,
+    "throughput_per_sec": 3118.8822212803298,
+    "per_class": {
+      "APPLICATION": {
+        "precision": 0.9993333333333333,
+        "recall": 0.9993333333333333,
+        "f1_score": 0.9993333333333333,
+        "support": 3000.0
+      },
+      "TCP_SYN": {
+        "precision": 1.0,
+        "recall": 0.9993333333333333,
+        "f1_score": 0.9996665555185061,
+        "support": 3000.0
+      },
+      "UDP": {
+        "precision": 0.9990006662225184,
+        "recall": 0.9996666666666667,
+        "f1_score": 0.9993335554815062,
+        "support": 3000.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2998,
+        0,
+        2
+      ],
+      [
+        1,
+        2998,
+        1
+      ],
+      [
+        1,
+        0,
+        2999
+      ]
+    ],
+    "robustness": {
+      "zero_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "max_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "negative_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "mixed_extremes": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      }
+    }
+  },
+  "svm": {
+    "model_type": "Traditional ML",
+    "accuracy": 0.9953333333333333,
+    "precision": 0.9953322955814896,
+    "recall": 0.9953333333333333,
+    "f1_score": 0.9953308034369649,
+    "inference_time_ms": 0.21863222122192383,
+    "memory_usage_mb": 0,
+    "throughput_per_sec": 4573.891233465284,
+    "per_class": {
+      "APPLICATION": {
+        "precision": 0.9949799196787149,
+        "recall": 0.991,
+        "f1_score": 0.9929859719438878,
+        "support": 3000.0
+      },
+      "TCP_SYN": {
+        "precision": 0.9970069837046891,
+        "recall": 0.9993333333333333,
+        "f1_score": 0.9981688030630931,
+        "support": 3000.0
+      },
+      "UDP": {
+        "precision": 0.9940099833610649,
+        "recall": 0.9956666666666667,
+        "f1_score": 0.9948376353039134,
+        "support": 3000.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2973,
+        9,
+        18
+      ],
+      [
+        2,
+        2998,
+        0
+      ],
+      [
+        13,
+        0,
+        2987
+      ]
+    ],
+    "robustness": {
+      "zero_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "max_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "negative_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "mixed_extremes": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      }
+    }
+  },
+  "k-nearest_neighbors": {
+    "model_type": "Traditional ML",
+    "accuracy": 0.9977777777777778,
+    "precision": 0.9977789515336913,
+    "recall": 0.9977777777777778,
+    "f1_score": 0.9977773116962166,
+    "inference_time_ms": 0.5528020858764648,
+    "memory_usage_mb": 0.0078125,
+    "throughput_per_sec": 1808.9656778601066,
+    "per_class": {
+      "APPLICATION": {
+        "precision": 0.9979946524064172,
+        "recall": 0.9953333333333333,
+        "f1_score": 0.9966622162883845,
+        "support": 3000.0
+      },
+      "TCP_SYN": {
+        "precision": 0.9990003332222592,
+        "recall": 0.9993333333333333,
+        "f1_score": 0.9991668055324112,
+        "support": 3000.0
+      },
+      "UDP": {
+        "precision": 0.9963418689723977,
+        "recall": 0.9986666666666667,
+        "f1_score": 0.9975029132678541,
+        "support": 3000.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2986,
+        3,
+        11
+      ],
+      [
+        2,
+        2998,
+        0
+      ],
+      [
+        4,
+        0,
+        2996
+      ]
+    ],
+    "robustness": {
+      "zero_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "max_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "negative_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "mixed_extremes": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      }
+    }
+  },
+  "naive_bayes": {
+    "model_type": "Traditional ML",
+    "accuracy": 0.9082222222222223,
+    "precision": 0.9244550376000673,
+    "recall": 0.9082222222222223,
+    "f1_score": 0.9067571620368919,
+    "inference_time_ms": 0.04514932632446289,
+    "memory_usage_mb": 0,
+    "throughput_per_sec": 22148.724718804457,
+    "per_class": {
+      "APPLICATION": {
+        "precision": 0.983540925266904,
+        "recall": 0.737,
+        "f1_score": 0.8426067073170732,
+        "support": 3000.0
+      },
+      "TCP_SYN": {
+        "precision": 1.0,
+        "recall": 0.9993333333333333,
+        "f1_score": 0.9996665555185061,
+        "support": 3000.0
+      },
+      "UDP": {
+        "precision": 0.7898241875332979,
+        "recall": 0.9883333333333333,
+        "f1_score": 0.8779982232750962,
+        "support": 3000.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2211,
+        0,
+        789
+      ],
+      [
+        2,
+        2998,
+        0
+      ],
+      [
+        35,
+        0,
+        2965
+      ]
+    ],
+    "robustness": {
+      "zero_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "max_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "negative_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "mixed_extremes": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      }
+    }
+  },
+  "cnn_ultra_light": {
+    "model_type": "Deep Learning",
+    "accuracy": 0.9981111111111111,
+    "precision": 0.9981117727409217,
+    "recall": 0.9981111111111111,
+    "f1_score": 0.9981108689717512,
+    "inference_time_ms": 0.9949755668640136,
+    "memory_usage_mb": 0.140625,
+    "throughput_per_sec": 1005.0498055463036,
+    "per_class": {
+      "APPLICATION": {
+        "precision": 0.9983299933199733,
+        "recall": 0.9963333333333333,
+        "f1_score": 0.9973306639973306,
+        "support": 3000.0
+      },
+      "TCP_SYN": {
+        "precision": 0.9990003332222592,
+        "recall": 0.9993333333333333,
+        "f1_score": 0.9991668055324112,
+        "support": 3000.0
+      },
+      "UDP": {
+        "precision": 0.9970049916805325,
+        "recall": 0.9986666666666667,
+        "f1_score": 0.9978351373855121,
+        "support": 3000.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2989,
+        2,
+        9
+      ],
+      [
+        2,
+        2998,
+        0
+      ],
+      [
+        3,
+        1,
+        2996
+      ]
+    ],
+    "robustness": {
+      "zero_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "max_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "negative_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "mixed_extremes": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      }
+    }
+  },
+  "cnn_standard": {
+    "model_type": "Deep Learning",
+    "accuracy": 0.9988888888888889,
+    "precision": 0.9988894438894438,
+    "recall": 0.9988888888888889,
+    "f1_score": 0.9988889998611388,
+    "inference_time_ms": 0.9070420265197754,
+    "memory_usage_mb": 0.29296875,
+    "throughput_per_sec": 1102.4847479635475,
+    "per_class": {
+      "APPLICATION": {
+        "precision": 0.9983333333333333,
+        "recall": 0.9983333333333333,
+        "f1_score": 0.9983333333333333,
+        "support": 3000.0
+      },
+      "TCP_SYN": {
+        "precision": 1.0,
+        "recall": 0.999,
+        "f1_score": 0.9994997498749375,
+        "support": 3000.0
+      },
+      "UDP": {
+        "precision": 0.9983349983349983,
+        "recall": 0.9993333333333333,
+        "f1_score": 0.9988339163751457,
+        "support": 3000.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2995,
+        0,
+        5
+      ],
+      [
+        3,
+        2997,
+        0
+      ],
+      [
+        2,
+        0,
+        2998
+      ]
+    ],
+    "robustness": {
+      "zero_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "max_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "negative_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "mixed_extremes": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      }
+    }
+  },
+  "cnn_enhanced": {
+    "model_type": "Deep Learning",
+    "accuracy": 0.9988888888888889,
+    "precision": 0.9988905871460378,
+    "recall": 0.9988888888888889,
+    "f1_score": 0.9988890174788944,
+    "inference_time_ms": 1.054677963256836,
+    "memory_usage_mb": 0.32421875,
+    "throughput_per_sec": 948.1567216138745,
+    "per_class": {
+      "APPLICATION": {
+        "precision": 0.9993322203672788,
+        "recall": 0.9976666666666667,
+        "f1_score": 0.9984987489574646,
+        "support": 3000.0
+      },
+      "TCP_SYN": {
+        "precision": 1.0,
+        "recall": 0.9993333333333333,
+        "f1_score": 0.9996665555185061,
+        "support": 3000.0
+      },
+      "UDP": {
+        "precision": 0.9973395410708347,
+        "recall": 0.9996666666666667,
+        "f1_score": 0.9985017479607124,
+        "support": 3000.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2993,
+        0,
+        7
+      ],
+      [
+        1,
+        2998,
+        1
+      ],
+      [
+        1,
+        0,
+        2999
+      ]
+    ],
+    "robustness": {
+      "zero_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "max_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "negative_values": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      },
+      "mixed_extremes": {
+        "status": "PASS",
+        "predictions": 10,
+        "error": null
+      }
+    }
+  }
+}

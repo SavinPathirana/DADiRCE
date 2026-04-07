@@ -1,0 +1,9 @@
+Model,Category,Dataset,Train Acc (%),Val Acc (%),Test Acc (%),Train-Val Gap,Train-Test Gap,Status,Severity
+Naive Bayes,Traditional ML,SelectKBest,90.80,90.83,90.82,-0.04%,-0.02%,✅ NO OVERFITTING,NONE
+SVM,Traditional ML,SelectKBest,99.54,99.56,99.53,-0.02%,+0.01%,✅ NO OVERFITTING,NONE
+CNN Standard,Deep Learning,SelectKBest,99.93,99.94,99.89,-0.01%,+0.04%,✅ NO OVERFITTING,NONE
+Decision Tree,Traditional ML,SelectKBest,99.99,99.92,99.97,+0.07%,+0.02%,✅ NO OVERFITTING,NONE
+K-Nearest Neighbors,Traditional ML,SelectKBest,99.90,99.84,99.78,+0.05%,+0.12%,✅ NO OVERFITTING,NONE
+CNN Ultra-Light,Deep Learning,SelectKBest,99.91,99.87,99.81,+0.04%,+0.10%,✅ NO OVERFITTING,NONE
+Random Forest,Traditional ML,SelectKBest,99.99,99.96,99.94,+0.03%,+0.04%,✅ NO OVERFITTING,NONE
+CNN Enhanced,Deep Learning,SelectKBest,99.94,99.92,99.89,+0.01%,+0.05%,✅ NO OVERFITTING,NONE

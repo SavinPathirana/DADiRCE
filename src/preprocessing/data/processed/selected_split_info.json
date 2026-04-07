@@ -1,0 +1,25 @@
+{
+  "train_size": 0.7,
+  "val_size": 0.15,
+  "test_size": 0.15,
+  "random_state": 42,
+  "train_samples": 42000,
+  "val_samples": 9000,
+  "test_samples": 9000,
+  "total_samples": 60000,
+  "train_distribution": {
+    "TCP_SYN": 14000,
+    "UDP": 14000,
+    "APPLICATION": 14000
+  },
+  "val_distribution": {
+    "APPLICATION": 3000,
+    "TCP_SYN": 3000,
+    "UDP": 3000
+  },
+  "test_distribution": {
+    "TCP_SYN": 3000,
+    "APPLICATION": 3000,
+    "UDP": 3000
+  }
+}

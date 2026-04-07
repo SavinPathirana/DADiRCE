@@ -1,0 +1,15 @@
+{
+  "test_type": "escalation",
+  "total": 50,
+  "tier1_guard": 18,
+  "tier2_hybrid": 32,
+  "tier1_percentage": 36.0,
+  "tier2_percentage": 64.0,
+  "guard_labels": {
+    "APPLICATION": 18
+  },
+  "hybrid_labels": {
+    "TCP_SYN": 21,
+    "UDP": 11
+  }
+}
